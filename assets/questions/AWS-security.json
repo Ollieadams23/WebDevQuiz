@@ -451,13 +451,13 @@
             "type": "multiple-choice",
             "question": "Which of the following statements is TRUE regarding the use of multi-factor authentication (MFA) devices using the AWS CLI?",
             "options": [
-                "Using the CLI command "aws sts get-session-token" with an MFA device's ARN will display temporary credentials after the user authenticates using MFA.",
+                "Using the CLI command \"aws sts get-session-token\" with an MFA device's ARN will display temporary credentials after the user authenticates using MFA.",
                 "MFA devices are not compatible with CLI usage since the interaction with MFA is over a secure web browser session.",
-                "When using AWS CLI commands, you can specify a profile that has mfa_serial set to "true" in order to interact with MFA.",
+                "When using AWS CLI commands, you can specify a profile that has mfa_serial set to \"true\" in order to interact with MFA.",
                 "Authentication for MFA devices should only use an AWS root user."
             ],
             "correctAnswer": 0,
-            "explanation": "Running the AWS CLI command "aws sts get-session-token" with your MFA device's ARN (--serial-number) and current code (--token-code) authenticates your MFA device and returns temporary security credentials."
+            "explanation": "Running the AWS CLI command \"aws sts get-session-token\" with your MFA device's ARN (--serial-number) and current code (--token-code) authenticates your MFA device and returns temporary security credentials."
         },
         {
             "id": 34,
@@ -519,13 +519,13 @@
             "type": "multiple-choice",
             "question": "You are an AWS Developer working on a large data warehouse. You are tasked with configuring auto-scaling in three large Amazon Elastic Compute Cloud (EC2) instances. A newly created AWS Identity and Access Management (IAM) user is having difficulty creating an Auto Scaling plan when predictive scaling is enabled. Which of the following inspections should you perform to quickly find the problem?",
             "options": [
-                "Check that the IAM user is authorized to use the "iam:CreateServiceLinkedRole" action.",
+                "Check that the IAM user is authorized to use the \"iam:CreateServiceLinkedRole\" action.",
                 "Check that the identity-based policy has permission to use application-autoscaling:DeleteScalingPolicy policy",
                 "Check that the IAM user has the ability to add tags to the auto-scaling group, then specify one such tag to use in the Auto Scaling plan.",
                 "Check that the IAM user can assume a role with Write permission to the auto-scaling group as specified in the group's resource-based policy."
             ],
             "correctAnswer": 0,
-            "explanation": "Configuring an Auto Scaling plan with predictive scaling enabled requires AWS Auto Scaling to create a service-linked role on your behalf, which fails unless the IAM user has the "iam:CreateServiceLinkedRole" permission."
+            "explanation": "Configuring an Auto Scaling plan with predictive scaling enabled requires AWS Auto Scaling to create a service-linked role on your behalf, which fails unless the IAM user has the \"iam:CreateServiceLinkedRole\" permission."
         },
         {
             "id": 39,
@@ -543,15 +543,15 @@
         {
             "id": 40,
             "type": "multiple-choice",
-            "question": "You are an AWS developer and are tasked with granting access to several customer master keys (CMKs). The below shows a submitted request that failed: { "Operations": [ "Encrypt", "Decrypt" ], "GranteePrincipal": "arn:aws:iam: : 121234567809:role/ExampleKMSRole" } What change must you make to allow the request to succeed?",
+            "question": "You are an AWS developer and are tasked with granting access to several customer master keys (CMKs). The below shows a submitted request that failed: { \"Operations\": [ \"Encrypt\", \"Decrypt\" ], \"GranteePrincipal\": \"arn:aws:iam: : 121234567809:role/ExampleKMSRole\" } What change must you make to allow the request to succeed?",
             "options": [
-                "Add a "RetiringPrincipal" entry.",
-                "Add a "KeyId" entry.",
-                "Add a "GrantTokens" entry.",
-                "Add a "Name" entry."
+                "Add a \"RetiringPrincipal\" entry.",
+                "Add a \"KeyId\" entry.",
+                "Add a \"GrantTokens\" entry.",
+                "Add a \"Name\" entry."
             ],
             "correctAnswer": 1,
-            "explanation": "In an AWS KMS CreateGrant API request, "KeyId" is a required parameter specifying the unique identifier or ARN of the KMS key to which the grant applies."
+            "explanation": "In an AWS KMS CreateGrant API request, \"KeyId\" is a required parameter specifying the unique identifier or ARN of the KMS key to which the grant applies."
         },
         {
             "id": 41,
