@@ -1,0 +1,639 @@
+{
+    "category": "Security",
+    "questions": [
+        {
+            "id": 1,
+            "type": "multiple-choice",
+            "question": "You are a developer working with AWS Systems Manager Parameter store and you want to store password and configuration information within a parameter store. You are also working with AWS CloudFormation so you can dynamically pull password information from the AWS Systems Manager Parameter store. You also want to implement this process by pulling data from the parameter store. What are the three types of parameters that are available from the parameter store?",
+            "options": [
+                "AccessDeniedException, IncompleteSignature, internalFailure",
+                "JSON, YAML, SHELL",
+                "String, StringList, SecureString",
+                "AWS CLI, AWS lambda, AWS CloudFormation"
+            ],
+            "correctAnswer": 2,
+            "explanation": "AWS Systems Manager Parameter Store supports three parameter data types: String (plain-text configuration values), StringList (comma-separated lists of plain-text values), and SecureString (sensitive values such as passwords encrypted at rest using AWS KMS)."
+        },
+        {
+            "id": 2,
+            "type": "multiple-choice",
+            "question": "You are in the AWS development team for a large company that has recently acquired a new workforce, which will be using various AWS services. You need a quick and easy way to assign permissions to IAM users and roles for AWS service administrators in the company without having to manually write the policies. You also need these policies automatically updated each time there are changes to services and APIs. How should you do this?",
+            "options": [
+                "Create new IAM users and roles and embed inline policies in them",
+                "Use full access AWS managed policies to grant full access to services",
+                "Create standalone policies in your own AWS account and attach these to IAM roles and users",
+                "Provide specific levels of access to services using partial-access AWS managed policies"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Full access AWS managed policies (such as IAMFullAccess or AmazonDynamoDBFullAccess) are created, administered, and automatically updated by AWS whenever new services or APIs are added, granting service administrators complete access without manual policy authoring."
+        },
+        {
+            "id": 3,
+            "type": "multiple-select",
+            "question": "You are an AWS developer working for a company developing a specialized app for a health services company. You need to ensure that the data used by the app is as secure as possible. For this you need to create an effective data retention and classification strategy. Which of these tasks will you need to do? (Select TWO.)",
+            "options": [
+                "Deactivate data-in-transit encryption",
+                "Activate public access for all S3 buckets",
+                "Manage the lifecycle of data on the system",
+                "Search for PII and PHI data",
+                "Ensure all users have direct access to data"
+            ],
+            "correctAnswer": [
+                2,
+                3
+            ],
+            "explanation": "An effective data retention and classification strategy requires discovering sensitive data such as personally identifiable information (PII) and protected health information (PHI) (for example, using Amazon Macie) and managing data lifecycles (retention durations, archiving, and secure destruction) according to compliance requirements."
+        },
+        {
+            "id": 4,
+            "type": "multiple-choice",
+            "question": "You are working for an IT security company creating an AWS-based application to store data from the US Department of Defense. You need to create a protection system for the data using AWS Key Management Service (KMS) and envelope encryption. For this you need to perform configuration for the necessary data encryption to be used. How should you do this?",
+            "options": [
+                "Perform envelope encryption for the data",
+                "Encrypt the data and store the data in the database and the data key in an S3 bucket",
+                "Encrypt the data using a generated key and store the encrypted data in the database",
+                "Save the data using S3 Glacier storage with private access settings"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Envelope encryption encrypts plaintext data locally using a data encryption key (DEK) and then encrypts that data key using an AWS KMS root key stored inside FIPS-validated hardware security modules (HSMs), storing the encrypted data key safely alongside the encrypted data."
+        },
+        {
+            "id": 5,
+            "type": "multiple-choice",
+            "question": "Your company, a digital informatics company, uses AWS Cloud for its analytics work. You need to develop a system that can store and retrieve data programmatically from a DynamoDB database using authenticated calls without having to know the details related to how the data is stored and retrieved. How would you develop this solution?",
+            "options": [
+                "Make a new Amazon S3 bucket to store data",
+                "Use AWS Control Tower for creating a landing zone",
+                "Set encryption at rest for the DynamoDB database",
+                "Make REST APIs through API Gateway using specific IAM roles"
+            ],
+            "correctAnswer": 3,
+            "explanation": "Amazon API Gateway REST APIs can integrate directly with DynamoDB via AWS service integrations using specific IAM roles and request/response mappings, enabling clients to store and retrieve records through authenticated REST calls without knowing underlying DynamoDB storage details."
+        },
+        {
+            "id": 6,
+            "type": "multiple-choice",
+            "question": "Which of the following choices is NOT a valid method to pass authentication information to the AWS command line interface (CLI)?",
+            "options": [
+                "Attach an IAM role to an EC2 instance and specify credential_process as the \"Ec2InstanceMetadata\".",
+                "Specify region, access key, and secret access keys to configure CLI profiles.",
+                "Use AWS IAM Identity Center (successor to AWS Single Sign-On) to interactively retrieve temporary credentials using a browser.",
+                "Set up a CLI profile using \"credential_process\" to specify an external authentication process."
+            ],
+            "correctAnswer": 0,
+            "explanation": "To retrieve credentials from EC2 Instance Metadata in an AWS CLI profile, you must specify \"credential_source = Ec2InstanceMetadata\" rather than \"credential_process\", which is used for invoking an external authentication command."
+        },
+        {
+            "id": 7,
+            "type": "multiple-select",
+            "question": "You have to manage an environment with regulation and compliance requirements that mandate encryption at rest and in transit. The environment spans across multiple accounts (Development, Staging, and Production) and at some point you are going to move encrypted snapshots and AMIs with encrypted volumes across AWS accounts. Which of the following statements are TRUE with regard to this scenario? (Select TWO.)",
+            "options": [
+                "Create master keys in the Staging account and assign Development and Production accounts as users of these keys, then any media encrypted using these keys can be shared between the three accounts.",
+                "Add Development and Production accounts as users of the Staging account with master keys, decrypt the resources using the Staging account master keys and move across accounts, then encrypt again using these keys.",
+                "You cannot move encrypted snapshots across accounts if data migration is required because some third-party tools must be used.",
+                "You can share AMIs with encrypted volumes across accounts, even with the use of custom encryption keys."
+            ],
+            "correctAnswer": [
+                0,
+                3
+            ],
+            "explanation": "Unlike default AWS managed keys, customer managed KMS keys allow you to grant cross-account key usage permissions to other AWS accounts so that encrypted EBS snapshots and AMIs backed by encrypted volumes can be shared across accounts without manually decrypting and re-encrypting them."
+        },
+        {
+            "id": 8,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer working for a finance company. The company has an on-premises data center. The company’s AWS Cloud has multiple IAM roles that are federated from existing Active Directory credentials. You need to ensure employees can use IAM roles for performing cryptographic tasks utilizing KMS keys. What will you need to do for this?",
+            "options": [
+                "Create a key policy",
+                "Create an AWS Direct Connect link from the data center to AWS.",
+                "Activate S3 Intelligent-Tiering.",
+                "Create a new digital certificate using ACM"
+            ],
+            "correctAnswer": 0,
+            "explanation": "A KMS key policy is the primary resource-based control mechanism for a KMS key. Specifying your Active Directory federated IAM roles in the key policy's Principal element authorises employees assuming those roles to perform cryptographic operations with the key."
+        },
+        {
+            "id": 9,
+            "type": "multiple-select",
+            "question": "You are responsible for managing encryption keys for your company’s AWS deployment. There are multiple keys currently being used to encrypt data on the system. You need to ensure that the consequences of a key being compromised are as minimal as possible. Which of these tasks would you do for this requirement? (Select TWO.)",
+            "options": [
+                "Activate encryption on publicly viewable S3 buckets",
+                "Rotate each KMS key",
+                "Distribute KMS keys among all employees",
+                "Specify one KMS key for each data classification level",
+                "Use ACM to perform certificate management"
+            ],
+            "correctAnswer": [
+                1,
+                3
+            ],
+            "explanation": "Maintaining a separate KMS key per data classification level isolates access permissions and limits the blast radius of any single key compromise, while rotating KMS keys restricts the volume of data encrypted under the same cryptographic backing material."
+        },
+        {
+            "id": 10,
+            "type": "multiple-choice",
+            "question": "While building your environment on AWS, you want to use AWS Key Management Service (KMS) to help you manage the encryption of data volumes. As part of your architecture, you design a disaster recovery (DR) environment in a second region. What should you anticipate in your architecture regarding the use of KMS in this environment?",
+            "options": [
+                "KMS is region-specific and keys created in one region are not migrated or distributed to other regions; you have to account for KMS architecture for cross-region encryption of data between primary and disaster recovery environments.",
+                "KMS is a global service so your architecture must account for the consistent migration of encryption keys to migrate across regions.",
+                "KMS is highly available within the region; to make it span across multiple regions you have to connect primary and DR environments using AWS Direct Connect.",
+                "KMS is not highly available by default; you have to make sure you span KMS across at least two availability zones to avoid single points of failure."
+            ],
+            "correctAnswer": 0,
+            "explanation": "AWS KMS is a regional service whose standard keys remain scoped to the region in which they are created, so disaster recovery architectures must provision KMS keys in the DR region and account for cross-region re-encryption."
+        },
+        {
+            "id": 11,
+            "type": "multiple-choice",
+            "question": "You are working on a web application on AWS that has a publicly accessible Amazon Aurora backend system. You need to ensure that your HTTP backend only takes requests coming in from Amazon API Gateway. What would be the most efficient way to do this?",
+            "options": [
+                "Create a key pair with Amazon EC2 and use SSH to connect to instances",
+                "Generate an SSL certificate and use its public key",
+                "Create a customer managed key using AWS KMS",
+                "Create an AWS Direct Connect link from the data center to AWS"
+            ],
+            "correctAnswer": 1,
+            "explanation": "You can generate a client SSL certificate in Amazon API Gateway and configure your HTTP backend server with its public key to verify client certificates, ensuring only requests originating from API Gateway are accepted."
+        },
+        {
+            "id": 12,
+            "type": "multiple-select",
+            "question": "You are an AWS developer for a new AI powered chat application. You need to add sign-in and sign-up options to the app. You also need to find a way to log the events related to user sign-in using API calls to specific analytics software. Which actions would be the most efficient way to implement this solution? (Select TWO.)",
+            "options": [
+                "Configure sign-in and sign-up for the app using Amazon Cognito",
+                "Create inline policies and embed them in new IAM roles for each user",
+                "Run API calls using AWS Lambda after authentication events",
+                "Implement sign-in and sign-up for IAM groups and users",
+                "Create a Lambda function that stores user data in S3 Glacier on authentication events"
+            ],
+            "correctAnswer": [
+                0,
+                2
+            ],
+            "explanation": "Amazon Cognito User Pools handle user registration and sign-in, while a Cognito Post Authentication Lambda trigger automatically invokes an AWS Lambda function after sign-in events to send analytics data via API calls."
+        },
+        {
+            "id": 13,
+            "type": "multiple-select",
+            "question": "You are developing solutions using AWS Cloud for a business consulting firm. The company is currently using REST APIs with API Gateway inside its existing AWS account. Now you need to set up API access in this system for users from a separate AWS account. Which actions will you need to take for this? (Select TWO.)",
+            "options": [
+                "Add specific IAM users to a new Amazon Cognito identity pool",
+                "Use an Amazon Cognito user pool and then add specific IAM users to the pool",
+                "Create a resource policy to ensure the APIs allow access only to an IAM user",
+                "Attach an IAM permission policy to each IAM user, select AWS_IAM as the API method authorization type, and sign API requests using Signature Version 4",
+                "Modify the web ACL settings for the AWS WAF"
+            ],
+            "correctAnswer": [
+                2,
+                3
+            ],
+            "explanation": "Granting cross-account IAM access to an API Gateway REST API requires attaching a resource policy to the API permitting the external IAM principal, attaching identity-based IAM policies to those IAM users, setting method authorization to AWS_IAM, and signing requests with Signature Version 4."
+        },
+        {
+            "id": 14,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer working on a web application for an online digital training company. You need to create a CAPTCHA puzzle for the end user to ensure application security from bots. How should you configure the time duration that a CAPTCHA remains valid?",
+            "options": [
+                "Use Amazon WorkSpaces Web for secure access",
+                "Configure threat detection settings in Amazon Guard Duty",
+                "Set up an S3 origin server for CloudFront",
+                "Modify the web ACL settings for the WAF"
+            ],
+            "correctAnswer": 3,
+            "explanation": "In AWS WAF, the web ACL configuration includes immunity time settings for CAPTCHA and Challenge rules, which specify how long a solved CAPTCHA token's timestamp remains valid before requiring another challenge."
+        },
+        {
+            "id": 15,
+            "type": "multiple-choice",
+            "question": "When Amazon Simple Storage Service (S3) uses AWS Key Management Service (AWS KMS) functionality, it utilizes the Amazon S3 encryption client in the AWS SDK from your own application to encrypt objects and then uploads them to Amazon S3. What does this client-side method allow you to do?",
+            "options": [
+                "It allows you to decrypt your data using the Amazon S3 service.",
+                "It allows you to encrypt your data using the Amazon S3 service.",
+                "It allows you to encrypt your data locally to ensure its security as it passes to the Amazon S3 service.",
+                "It allows you to encrypt and decrypt your data with Amazon S3 Command Line tools."
+            ],
+            "correctAnswer": 2,
+            "explanation": "Client-side encryption with the Amazon S3 encryption client in the AWS SDK encrypts data locally within your application before uploading it, ensuring objects are already encrypted when transferred to and stored in Amazon S3."
+        },
+        {
+            "id": 16,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer working for an intellectual property management company. You need to secure the encryption keys used in the company’s AWS deployment. How will you implement a way to allow principals on the AWS system to have temporary access to KMS keys?",
+            "options": [
+                "Provide temporary access using key grants",
+                "Use Amazon Macie to run a sensitive data discovery job",
+                "Activate on MFA across all accounts",
+                "Activate Amazon S3 CRR"
+            ],
+            "correctAnswer": 0,
+            "explanation": "AWS KMS key grants are policy instruments that temporarily delegate cryptographic permissions for a specific KMS key to an AWS principal without modifying key policies or IAM policies, and can be retired or revoked once the task finishes."
+        },
+        {
+            "id": 17,
+            "type": "multiple-select",
+            "question": "Your company has a portion of its workforce operating from a data center. You need to allow federated access to these employees by configuring the existing access system to the company’s AWS Cloud. You need to federate a directory service with IAM roles for this. Which of these will you need to set up for this? (Select TWO.)",
+            "options": [
+                "The Identity Provider store",
+                "AWS PrivateLink",
+                "The identity broker",
+                "The Direct Connect link",
+                "The routing tables for the data center"
+            ],
+            "correctAnswer": [
+                0,
+                2
+            ],
+            "explanation": "Federating an on-premises directory service (such as Active Directory) with IAM roles via SAML 2.0 requires configuring the Identity Provider store (Active Directory) and the identity broker (such as AD FS) to authenticate users and post SAML assertions to AWS STS."
+        },
+        {
+            "id": 18,
+            "type": "multiple-choice",
+            "question": "You work with a company that has recently acquired several smaller companies each of which has a workforce where each employee has existing corporate credentials. You need to find a way to permit employees across different production groups federated access to each of your AWS production accounts. How would you do this in the most efficient way possible?",
+            "options": [
+                "Add the new employees to an Active Directory group",
+                "Create a new AWS Organizations account for each new employee group",
+                "Create a new S3 bucket for each group of new employees",
+                "Use AWS PrivateLinks for all employees"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Adding the acquired employees to an existing Active Directory group connected to AWS IAM Identity Center (formerly AWS SSO) enables them to sign in using their existing corporate credentials and receive federated access across all production AWS accounts."
+        },
+        {
+            "id": 19,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer and tasked with helping your co-worker manage several AWS Key Management Service (KMS). Which of the following key management functions can be performed?",
+            "options": [
+                "Only IAM users can manage keys.",
+                "Only roles can manage keys.",
+                "New keys have to be created if they are disabled.",
+                "Automatically rotate your keys on an annual basis."
+            ],
+            "correctAnswer": 3,
+            "explanation": "AWS KMS allows you to enable automatic annual key rotation for customer-managed symmetric KMS keys, generating new backing key material every year while retaining previous versions to decrypt existing ciphertext."
+        },
+        {
+            "id": 20,
+            "type": "multiple-choice",
+            "question": "You are a developer working on a mobile application. You need your mobile users to access AWS resources. You also have the following requirements that must be met: You need to use known providers for authentication, such as Facebook, Amazon, and Google. You must use a token authentication via a provider. You must limit the mobile session to five minutes. What API action would you use to meet this requirement?",
+            "options": [
+                "AssumeRoleWithWebIdentity",
+                "GetFederationToken",
+                "AssumeRoleWithSAML",
+                "X-Amz-Security-Token"
+            ],
+            "correctAnswer": 0,
+            "explanation": "AssumeRoleWithWebIdentity exchanges an OAuth 2.0 or OpenID Connect (OIDC) token from a web identity provider (such as Facebook, Amazon, Google, or Amazon Cognito) for temporary AWS security credentials without embedding long-term AWS keys in the mobile app."
+        },
+        {
+            "id": 21,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer and you are tasked with managing the security of thousands of video files within your Amazon Elastic Compute Cloud (EC2) instance. The EC2 instance receives the files, processes them on the virtual machine, and loads them into your Amazon Simple Storage Service (S3) environment. Security access to the S3 environment must be strictly enforced. Which of the following is NOT a best practice when configuring S3 security?",
+            "options": [
+                "Enable S3 server-access logging to get detailed records of all requests made to a bucket.",
+                "Implement security according to the principle of “least privilege access” – grant only the minimum set of permissions required to perform the allowed functions and no more.",
+                "Use IAM roles to grant instances the permission to access S3 resources, as opposed to deploying secret keys and access keys on instances.",
+                "It is generally OK to allow public access to a bucket as long as items stored in the bucket are appropriately secured."
+            ],
+            "correctAnswer": 3,
+            "explanation": "Allowing public access at the S3 bucket level violates the principle of least privilege by exposing the bucket by default and relying on manual object-level restrictions to prevent unintended public exposure."
+        },
+        {
+            "id": 22,
+            "type": "multiple-select",
+            "question": "You are an AWS developer working on configuring AWS Identity and Access Management (IAM) policies on several AWS resources. You need to figure out which type of policies gives you full access to those resources while others policies limit access to those same AWS resources. Which of the following statements are TRUE regarding the use of IAM resource-based policies and IAM identity-based policies? (Select TWO.)",
+            "options": [
+                "If an IAM identity-based policy allows an identity READ and WRITE access to a resource while a resource-based policy specifies that identity has DENY access to the resource, then the effective access to that resource is DENIED.",
+                "IAM resource-based policies can be used to control access to Lambda.",
+                "If an IAM identity-based policy allows an identity READ and WRITE access to a resource while a resource-based policy allows that identity only READ access to the resource then the effective access to that resource is READ.",
+                "IAM resource-based policies can be used to control access to EC2."
+            ],
+            "correctAnswer": [
+                0,
+                1
+            ],
+            "explanation": "In AWS IAM policy evaluation, an explicit DENY in either an identity-based or resource-based policy overrides any ALLOW, and AWS Lambda is one of the compute services that supports resource-based policies (whereas EC2 instances do not)."
+        },
+        {
+            "id": 23,
+            "type": "multiple-choice",
+            "question": "You work for a new imaging app that allows users to perform various enhancements on their uploaded images. The app is implemented using various AWS services. You have created an AWS Lambda function to run various image processing systems whenever a user uploads a picture to an S3 bucket. You now have to enable other AWS accounts and services to run this Lambda function when required. How should you do this?",
+            "options": [
+                "Grant the needed permissions using an identity-based policy",
+                "Specify the access permissions for the S3 bucket as public",
+                "Grant the needed permissions using a resource-based policy",
+                "Make an IAM user group allowing access to specific resources"
+            ],
+            "correctAnswer": 2,
+            "explanation": "A resource-based policy attached directly to an AWS Lambda function lets you specify other AWS accounts or AWS services (such as Amazon S3) as principals authorised to invoke the function."
+        },
+        {
+            "id": 24,
+            "type": "multiple-choice",
+            "question": "You are a developer working with Amazon Elastic Container Registry (Amazon ECR), and you are working on two docker containers. Each docker container houses sensitive data that is pulled into your application. You have the following requirements: The docker containers’ data must be encrypted. KMS needs to generate a symmetric data key. Which API key would you use to meet this requirement?",
+            "options": [
+                "ListKeys",
+                "GetKeyPolicy",
+                "GenerateRandom",
+                "GenerateDataKeyWithoutPlaintext"
+            ],
+            "correctAnswer": 3,
+            "explanation": "GenerateDataKeyWithoutPlaintext creates a unique symmetric data key and returns only the copy encrypted under your specified KMS key, making it ideal when the data key will be stored and used later rather than immediately."
+        },
+        {
+            "id": 25,
+            "type": "multiple-choice",
+            "question": "Your company works with sensitive data including PHI and PII for customers across the US. Your company workforce performs data processing and uses Amazon WorkSpaces to save data to network drives through AWS Storage Gateway. Data saved by employees in the network drive is moved to an Amazon S3 bucket. How should you investigate and sanitize data in the S3 bucket in this scenario?",
+            "options": [
+                "Configure Amazon Macie to monitor S3 buckets with logging, send Macie alerts via CloudWatch Events to Amazon SQS, Trigger a Lambda function using SQS for moving sensitive data for investigation",
+                "Use S3 Intelligent-Tiering for storage on all S3 buckets, create a Lambda function to send a notification to SecOps for each upload",
+                "Create a new S3 bucket for the SecOps group, copy data from the drive to the bucket for analysis",
+                "Create an S3 Lifecycle configuration for the stored objects in the S3 bucket and move infrequently accessed objects to S3 Standard-IA"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Amazon Macie uses machine learning and pattern matching to detect PII and PHI in S3 buckets and sends alerts via CloudWatch Events (EventBridge) to Amazon SQS, triggering an AWS Lambda function to quarantine and sanitise sensitive files."
+        },
+        {
+            "id": 26,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer tasked with managing several hundred customer master keys (CMKs). All of the keys have incredibly long and hard to remember or distinguish key names. It is very time consuming and inconvenient to be constantly looking up your key names. What could you do to manage them easily?",
+            "options": [
+                "Create an alias for each CMK.",
+                "Revoke the CreateAlias operation command.",
+                "Create a grant for each CMK.",
+                "Create a data encryption key for each CMK."
+            ],
+            "correctAnswer": 0,
+            "explanation": "Creating a custom KMS alias gives each key a friendly, memorable display name in the same AWS account and region, simplifying key management and letting you rotate keys without modifying application code."
+        },
+        {
+            "id": 27,
+            "type": "multiple-choice",
+            "question": "One of the benefits of envelope encryption, a feature of AWS Key Management Service (AWS KMS), is the combination of multiple encryption methods using ____ key algorithms, which are faster and produce smaller ciphertexts and ____ key algorithms, which provide inherent separation of roles and easier key management.",
+            "options": [
+                "symmetric; public",
+                "compressed; factorial",
+                "public; symmetric",
+                "factorized; compressed"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Envelope encryption combines symmetric key algorithms (which are fast and produce smaller ciphertexts for bulk data) with public (asymmetric) key algorithms (which provide inherent role separation and simplified key management)."
+        },
+        {
+            "id": 28,
+            "type": "multiple-choice",
+            "question": "What optimized method used by AWS Key Management Service (KMS) for encrypting data uses two different keys?",
+            "options": [
+                "Traffic encryption",
+                "Envelope encryption",
+                "Symmetric key encryption",
+                "Ephemeral key encryption"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Envelope encryption uses two keys: a data key that encrypts data locally and a KMS key (CMK) that encrypts the data key so the encrypted data key can be stored alongside the encrypted data."
+        },
+        {
+            "id": 29,
+            "type": "multiple-choice",
+            "question": "You are using Amazon Cognito to manage authentication and authorization events as users log in to your web-based application. Prior to the authentication phase, your application will need to access the content as an unauthenticated and anonymous user. Where in the Amazon Cognito console should you configure unauthenticated access?",
+            "options": [
+                "Amazon Cognito identity pool",
+                "Amazon Cognito user pool -> Attributes",
+                "Amazon Cognito federation configuration",
+                "Amazon Cognito user pool -> Policy configuration"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Amazon Cognito identity pools allow you to enable access for unauthenticated (guest) identities, issuing temporary AWS credentials mapped to an unauthenticated IAM role."
+        },
+        {
+            "id": 30,
+            "type": "multiple-select",
+            "question": "As an AWS developer, you are in the process of configuring Amazon Elastic Compute Cloud (EC2) instance profiles for hundreds of users for your EC2 environment. Which of the following are TRUE regarding roles and EC2 instance profiles? (Select TWO.)",
+            "options": [
+                "Roles defined within EC2 instance profiles can be updated through the CLI or API and changes take effect immediately when the instance is launched.",
+                "All applications on the EC2 instance share the same role and permissions.",
+                "EC2 instance profiles can have roles attached, detached, or replaced and the changes will take effect immediately when the instance is launched.",
+                "EC2 instance profiles contain a list of roles that applications running on the EC2 instance can use to select and perform AWS tasks."
+            ],
+            "correctAnswer": [
+                1,
+                2
+            ],
+            "explanation": "An EC2 instance profile holds a single IAM role whose permissions are shared by all applications running on that EC2 instance, and roles can be attached, detached, or replaced on the instance profile to take effect when the instance is launched."
+        },
+        {
+            "id": 31,
+            "type": "multiple-choice",
+            "question": "You are a developer designing the way users log in to an Amazon Elastic Compute Cloud (EC2) application. The security department has requested that you add additional security in addition to users logging in with their ID and password. They have requested some form of multi-factor authentication. What AWS service should you use to implement MFA for your EC2 application?",
+            "options": [
+                "Amazon Cognito",
+                "Amazon API Gateway",
+                "AWS WAF",
+                "AWS CodeDeploy"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Amazon Cognito User Pools natively support Multi-Factor Authentication (MFA) for application sign-ins using either Time-based One-Time Passwords (TOTP) or SMS text messages."
+        },
+        {
+            "id": 32,
+            "type": "multiple-choice",
+            "question": "Your company has multiple federated users on its AWS accounts. All these users need to access various objects stored on Amazon S3 buckets as part of their daily tasks. For security reasons, you need to ensure that each user can only read objects but not make any modifications to them. How should you ensure this?",
+            "options": [
+                "Perform role-switching using AWS STS for accessing S3 buckets",
+                "Store all data using an EC2 instance store volume",
+                "Implement storage using S3 Intelligent-Tiering",
+                "Activate MFA for each federated user in the company"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Using AWS Security Token Service (STS) to switch into a read-only IAM role grants temporary credentials scoped strictly to read permissions on the target S3 buckets while discarding any broader permissions."
+        },
+        {
+            "id": 33,
+            "type": "multiple-choice",
+            "question": "Which of the following statements is TRUE regarding the use of multi-factor authentication (MFA) devices using the AWS CLI?",
+            "options": [
+                "Using the CLI command "aws sts get-session-token" with an MFA device's ARN will display temporary credentials after the user authenticates using MFA.",
+                "MFA devices are not compatible with CLI usage since the interaction with MFA is over a secure web browser session.",
+                "When using AWS CLI commands, you can specify a profile that has mfa_serial set to "true" in order to interact with MFA.",
+                "Authentication for MFA devices should only use an AWS root user."
+            ],
+            "correctAnswer": 0,
+            "explanation": "Running the AWS CLI command "aws sts get-session-token" with your MFA device's ARN (--serial-number) and current code (--token-code) authenticates your MFA device and returns temporary security credentials."
+        },
+        {
+            "id": 34,
+            "type": "multiple-choice",
+            "question": "An employee needs urgent access to a specific Customer Master Key (CMK). You immediately create a grant for the IAM user assigned to that employee and successfully attach it to the necessary CMK. However, an hour later, the employee is still not able to access the CMK. What could be the reason and is there a way to remedy this problem?",
+            "options": [
+                "The problem is due to immediate inconsistency and can be mitigated with the use of aliases.",
+                "The problem is due to the structure of the distributed systems and cannot be remedied.",
+                "The problem is due to eventual consistency and can be mitigated with the use of grant tokens.",
+                "The problem is due to encryption failure and can be mitigated with the use of data encryption keys."
+            ],
+            "correctAnswer": 2,
+            "explanation": "AWS KMS grants are eventually consistent, so newly created grant permissions may experience a short propagation delay; passing the grant token returned by the CreateGrant API response makes the grant permissions take effect immediately."
+        },
+        {
+            "id": 35,
+            "type": "multiple-select",
+            "question": "You are an AWS developer and you have been tasked with connecting both AWS IAM Identity Center (successor to AWS Single Sign-On) users and on-premises users to your AWS cloud infrastructure. Which AWS resources can you use to meet this requirement? (Select TWO.)",
+            "options": [
+                "Use a one-way trust relationship between AWS Managed Microsoft Active Directory and your on-premises AD to trust your on-premises users.",
+                "Use AWS Simple Active Directory as your directory.",
+                "Use AWS Managed Microsoft Active Directory as your directory.",
+                "Use AWS AD Connector to use your on-premises Active Directory."
+            ],
+            "correctAnswer": [
+                2,
+                3
+            ],
+            "explanation": "Both AWS Managed Microsoft Active Directory (with a two-way forest trust to on-premises AD) and AWS AD Connector (which proxies authentication requests directly to your existing on-premises AD) are supported directory options for connecting on-premises users to AWS IAM Identity Center."
+        },
+        {
+            "id": 36,
+            "type": "multiple-choice",
+            "question": "You work for a digital security firm using AWS Cloud for its development work. The company needs to adhere to federal regulations governing cryptographic keys and their use. With this in mind, you need to have a way of rotating keys, changing their polices, as well as altering their cryptographic material. What would you do?",
+            "options": [
+                "Create customer managed KMS keys and use them on the AWS deployment",
+                "Run server-side encryption on all storage buckets",
+                "Use existing AWS managed KMS keys for all AWS services",
+                "Utilize AWS owned KMS keys for all AWS services"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Customer managed KMS keys give you complete control over key policies, key rotation schedules, imported or rotated cryptographic key material, enabling/disabling keys, and key deletion."
+        },
+        {
+            "id": 37,
+            "type": "multiple-choice",
+            "question": "You are working with another AWS developer and you are contemplating whether to change an AWS Identity and Access Management (IAM) policy attached to an Amazon Elastic Compute Cloud (EC2) instance. You are reviewing the different options within the AWS Management Console. What are the different sections within the AWS Management Console when viewing IAM policy permissions?",
+            "options": [
+                "Assigned resources, Unassigned resources",
+                "Read, Write, List",
+                "Service Name, Last Accessed, Accessed By",
+                "Allow, Explicit Deny, Unrecognized services"
+            ],
+            "correctAnswer": 3,
+            "explanation": "When viewing an IAM policy's summary on the Permissions tab in the AWS Management Console, permissions are grouped into Allow, Explicit Deny, and Unrecognized services."
+        },
+        {
+            "id": 38,
+            "type": "multiple-choice",
+            "question": "You are an AWS Developer working on a large data warehouse. You are tasked with configuring auto-scaling in three large Amazon Elastic Compute Cloud (EC2) instances. A newly created AWS Identity and Access Management (IAM) user is having difficulty creating an Auto Scaling plan when predictive scaling is enabled. Which of the following inspections should you perform to quickly find the problem?",
+            "options": [
+                "Check that the IAM user is authorized to use the "iam:CreateServiceLinkedRole" action.",
+                "Check that the identity-based policy has permission to use application-autoscaling:DeleteScalingPolicy policy",
+                "Check that the IAM user has the ability to add tags to the auto-scaling group, then specify one such tag to use in the Auto Scaling plan.",
+                "Check that the IAM user can assume a role with Write permission to the auto-scaling group as specified in the group's resource-based policy."
+            ],
+            "correctAnswer": 0,
+            "explanation": "Configuring an Auto Scaling plan with predictive scaling enabled requires AWS Auto Scaling to create a service-linked role on your behalf, which fails unless the IAM user has the "iam:CreateServiceLinkedRole" permission."
+        },
+        {
+            "id": 39,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer and are tasked with encrypting an Amazon Elastic Block Store (EBS) volume that you have just created during instance launch, but you are uncertain as to which key should be used to do this. Which of the following statements gives the correct solution?",
+            "options": [
+                "You can only use a customer-managed Customer Master Key (CMK).",
+                "None of these statements are correct. EBS uses an encryption system outside of AWS KMS entirely.",
+                "You can only use an AWS-managed Customer Master Key (CMK).",
+                "You can use either a customer-managed or an AWS-managed Customer Master Key (CMK)."
+            ],
+            "correctAnswer": 3,
+            "explanation": "Amazon EBS integrates directly with AWS KMS and supports encrypting volumes at instance launch using either the default AWS-managed KMS key (aws/ebs) or a customer-managed KMS key."
+        },
+        {
+            "id": 40,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer and are tasked with granting access to several customer master keys (CMKs). The below shows a submitted request that failed: { "Operations": [ "Encrypt", "Decrypt" ], "GranteePrincipal": "arn:aws:iam: : 121234567809:role/ExampleKMSRole" } What change must you make to allow the request to succeed?",
+            "options": [
+                "Add a "RetiringPrincipal" entry.",
+                "Add a "KeyId" entry.",
+                "Add a "GrantTokens" entry.",
+                "Add a "Name" entry."
+            ],
+            "correctAnswer": 1,
+            "explanation": "In an AWS KMS CreateGrant API request, "KeyId" is a required parameter specifying the unique identifier or ARN of the KMS key to which the grant applies."
+        },
+        {
+            "id": 41,
+            "type": "multiple-select",
+            "question": "You are an AWS systems developer for a global banking firm. You need to create an AWS deployment for the company to ensure that the company adheres to relevant regulatory compliance laws. Which of these actions will you perform to ensure an AWS deployment that follows AWS best practices for information security and secure access? (Select TWO.)",
+            "options": [
+                "Perform audit logging using CloudTrail",
+                "Use instance store volumes to store PII",
+                "Use public subnets for keeping all user databases",
+                "Deactivate MFA across the deployment",
+                "Use S3 Glacier for archiving sensitive data records"
+            ],
+            "correctAnswer": [
+                0,
+                4
+            ],
+            "explanation": "Using AWS CloudTrail for comprehensive API audit logging and Amazon S3 Glacier for durable, low-cost archival of sensitive records are core security and compliance best practices."
+        },
+        {
+            "id": 42,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer working for a gaming app company. You are developing a customer-facing application that allows users to log in through their mobile devices or web browser. You need to have fine grained control on API endpoints and ensure that users can make GET requests but not make POST requests. Your exposed APIs are deployed on AWS Lambda with requests forwarded to EC2 instances. How would you implement this solution?",
+            "options": [
+                "Store user credentials on S3 buckets and activate bucket encryption",
+                "Use VPC endpoints with AWS PrivateLink to connect to Partner services",
+                "Use a Cognito user pool as a user directory and use JWTs for authentication",
+                "Create a WAF for the app and block all incoming POST requests"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Using an Amazon Cognito user pool issues JSON Web Tokens (JWTs) containing group claims that map to IAM policies, enabling fine-grained authorization over specific API endpoints and HTTP methods (such as permitting GET while denying POST)."
+        },
+        {
+            "id": 43,
+            "type": "multiple-choice",
+            "question": "A database management company has asked you to move one of its legacy data processing apps to Amazon EC2 instances. The app has credentials hard coded in its code for connecting to a MySQL database. What would be the most efficient approach for improving the security of this application?",
+            "options": [
+                "Use an Amazon Machine Image (AMI) for storing credentials as environment variables",
+                "Use AWS Secrets Manager for storing and rotating credentials",
+                "Use AWS Systems Manager Parameter Store for credential rotation and storage",
+                "Use EC2 instances for storing credentials as environment variables"
+            ],
+            "correctAnswer": 1,
+            "explanation": "AWS Secrets Manager removes hard-coded database credentials from source code, encrypts them with AWS KMS, delivers them programmatically via API at runtime, and automates scheduled credential rotation for MySQL databases."
+        },
+        {
+            "id": 44,
+            "type": "multiple-choice",
+            "question": "You work for an online stock trading company with a mobile app that has a payment gateway. The app has millions of users per month and handles sensitive user data. You need to implement a solution for protecting your user and company data in-transit. For this you need to renew digital certificates used by your AWS applications and websites automatically. How should you implement this solution?",
+            "options": [
+                "Use Amazon CloudTrail to perform audit logging",
+                "Create new and secure AWS Direct Connect links",
+                "Identify sensitive data using Amazon Macie",
+                "Use ACM on your AWS deployment"
+            ],
+            "correctAnswer": 3,
+            "explanation": "AWS Certificate Manager (ACM) provisions, manages, and automatically renews SSL/TLS X.509 certificates for integrated AWS services such as Elastic Load Balancing, Amazon CloudFront, and API Gateway to encrypt data in transit."
+        },
+        {
+            "id": 45,
+            "type": "multiple-choice",
+            "question": "You are a developer working on connecting your AWS application created on a Linux-based EC2 instance. You need a secure way to separate your password information from the code you used to develop the application. You will also be connecting to AWS Lambda and AWS CodePipeline services. What AWS service allows you to securely store an encrypted password?",
+            "options": [
+                "AWS CodeDeploy",
+                "AWS Systems Manager Parameter Store",
+                "Amazon Elastic File System",
+                "AWS Lambda"
+            ],
+            "correctAnswer": 1,
+            "explanation": "AWS Systems Manager Parameter Store separates secrets and configuration data from application code by storing encrypted passwords as KMS-encrypted SecureString parameters with hierarchical naming, version tracking, and IAM access controls."
+        },
+        {
+            "id": 46,
+            "type": "multiple-choice",
+            "question": "You are monitoring IP addresses coming into your production AWS infrastructure. You notice that IP address 10.45.78.73 is attempting to connect to your application housed within your West region. What AWS resource would you use to limit this IP address and other IP addresses in the future?",
+            "options": [
+                "Snowball Edge",
+                "AWS WAF",
+                "AWS Elastic Beanstalk",
+                "Amazon RDS"
+            ],
+            "correctAnswer": 1,
+            "explanation": "AWS Web Application Firewall (WAF) lets you configure IP set match conditions inside web ACL rules to block or allow specific IP addresses or CIDR ranges across Amazon API Gateway, Application Load Balancer, and Amazon CloudFront."
+        }
+    ]
+}

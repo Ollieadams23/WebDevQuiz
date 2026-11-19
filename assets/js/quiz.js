@@ -67,7 +67,12 @@ $(document).ready(function() {
                 }
 
                 if (!Array.isArray(question.options) || question.options.length < 2 ||
-                    question.options.length > 26) {
+                    question.options.length > 26 ||
+                    !question.options.every(option => typeof option === 'string')) {
+                    return false;
+                }
+
+                if (question.type === 'true-false' && question.options.length !== 2) {
                     return false;
                 }
 

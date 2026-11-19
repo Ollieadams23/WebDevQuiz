@@ -2,7 +2,7 @@
 
 ## Welcome to the Web Development Quiz!
 
-This quiz will test your knowledge across four key areas of web development. Follow these simple steps to get started.
+Choose a question count and a topic from the question banks listed on the home page.
 
 ---
 
@@ -14,22 +14,18 @@ Select how many questions you'd like to answer:
 - **20 Questions** - Comprehensive quiz (approximately 10 minutes)
 
 ### Step 2: Select a Category
-Choose one of the four available categories:
-- **JavaScript Fundamentals** - Test your knowledge of variables, functions, loops, and core JavaScript concepts
-- **UI/UX Design** - Challenge yourself on design principles, accessibility, and user experience
-- **HTML & CSS Basics** - Review HTML tags, CSS selectors, properties, and structure
-- **Git & GitHub** - Quiz yourself on version control concepts, commands, and workflows
+Choose any topic listed on the home page. Topics are discovered from `.json` files in `assets/questions/`.
 
 ### Step 3: Answer the Questions
 - Read each question carefully
-- Click on your chosen answer from the multiple-choice options
+- Select an answer. Some questions allow more than one choice.
 - Your selection will be highlighted
 - Use the **Next** button to move to the next question
 - You can use the **Previous** button to review earlier questions if needed
 
 ### Step 4: Submit Your Quiz
-- Once you've answered all questions, click the **Submit** button
-- Don't worry - you'll be asked to confirm before submitting
+- Once you've answered the final question, click **Submit Quiz**
+- Confirm submission when prompted
 
 ### Step 5: View Your Results
 After submission, you'll see your results page showing:
@@ -42,8 +38,7 @@ After submission, you'll see your results page showing:
   - Detailed explanation to help you learn
 
 ### Step 6: Try Again (Optional)
-- Click **Retake Quiz** to start a new quiz with different questions
-- Click **Home** to return to the main page
+- Return home and select a topic to start another quiz
 
 ---
 
@@ -58,13 +53,11 @@ After submission, you'll see your results page showing:
 
 ## Question Format
 
-All questions are **multiple-choice** with one correct answer. Questions are randomly selected from our question bank each time you take the quiz, so every attempt is unique!
+Questions may be multiple-choice, multiple-select, true/false, or fill-in-the-blank. Questions are randomly selected from the chosen question bank each time you take the quiz.
 
 ---
 
-**Ready to test your knowledge?** Click the button below to start your quiz!
-
-[Start Quiz Button]
+**Ready to test your knowledge?** Return to the home page and select a topic.
 
 ---
 

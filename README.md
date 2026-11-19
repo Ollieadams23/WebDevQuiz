@@ -83,7 +83,7 @@ The results page displays a comprehensive summary of the user's quiz performance
 - Number of correct/incorrect answers
 - Detailed answer review with explanations
 - Visual indicators for correct/incorrect answers
-- Option to retake quiz or return home
+- Option to return home
 
 **Value:** Helps users understand their performance and learn from incorrect answers through detailed explanations.
 
@@ -180,8 +180,8 @@ To run this project locally:
 ## How to Use
 
 1. **Start the Quiz**
-   - Click the "Start Quiz" button on the home page
-   - Or read the instructions on the "How To" page first
+   - Choose a question count and select a topic on the home page
+   - Read the instructions on the "How To" page first if needed
 
 2. **Answer Questions**
    - Read each question carefully
@@ -198,8 +198,8 @@ To run this project locally:
    - Review correct and incorrect answers
    - Read explanations for each question
 
-5. **Retake Quiz**
-   - Click "Retake Quiz" to start again with randomized questions
+5. **Take Another Quiz**
+   - Return home and select a topic to start again with randomized questions
 
 ---
 

@@ -1,0 +1,648 @@
+{
+    "category": "Development with AWS Services",
+    "questions": [
+        {
+            "id": 1,
+            "type": "multiple-select",
+            "question": "When using the AWS Node.js SDK, you can pass the AWS credentials to your program using which methods? (Choose three.)",
+            "options": [
+                "Set the environment variables before running the Node.js tool.",
+                "Have your program load from a .INI key value file using the Node.js SDK AWS.config.loadFromPath command.",
+                "Configure the .aws/credentials file in the default location.",
+                "Use the AWS_SDK_LOAD_CONFIG environment variable to point to an AWS profile configuration in a non-default location."
+            ],
+            "correctAnswer": [
+                0,
+                2,
+                3
+            ],
+            "explanation": "The AWS SDK for Node.js automatically loads credentials from environment variables (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN), the default ~/.aws/credentials file, or a custom profile location configured via AWS_SDK_LOAD_CONFIG. AWS.config.loadFromPath() only supports JSON files, not .INI files."
+        },
+        {
+            "id": 2,
+            "type": "multiple-choice",
+            "question": "You are developing code for a widely used video streaming app that uses DynamoDB for its data storage. You are developing application code for searching for items from the database and need to ensure optimal use of the DynamoDB tables provisioned throughput to ensure faster response times for your application. What should be your design approach for this requirement?",
+            "options": [
+                "Use a Query operation on all large tables",
+                "Use a Scan operation with a filter that reduces results",
+                "Use a Scan operation on all large tables",
+                "Use a CreateTable operation to build tables tuned for searches"
+            ],
+            "correctAnswer": 0,
+            "explanation": "A DynamoDB Query operation locates items directly using primary key values, consuming minimal Read Capacity Units (RCUs) and providing fast response times. Scan operations read every item in the entire table even when a FilterExpression is applied."
+        },
+        {
+            "id": 3,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer working on a new DynamoDB table and are tasked with configuring the table to handle peak performance. You are working specifically with on-demand capacity mode to handle large traffic volumes. Your current application workload can handle between 20,000 and 90,000 consistent reads per second. During testing, your previous peak read was 38,000 consistent reads. After 10 minutes, your previous peak reads were 80,000 consistent reads per second.\n\nWhat is the behavior of DynamoDB on-demand capacity mode?",
+            "options": [
+                "On-demand capacity mode will accept a sustained read capacity of 160,000 reads per second.",
+                "You would need to switch to provisioned mode to account for the dramatic increase in consistent reads per second.",
+                "On-demand capacity mode will accept the previous traffic peak.",
+                "Throttling will occur if previous peak read is doubled within 30 minutes."
+            ],
+            "correctAnswer": 3,
+            "explanation": "DynamoDB on-demand capacity mode instantly accommodates up to double (2x) your previous peak traffic. Jumping from 38,000 to 80,000 consistent reads per second within 10 minutes exceeds double the previous peak (76,000) within a 30-minute window, resulting in throttling while partitions split."
+        },
+        {
+            "id": 4,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer and you currently support an Amazon Elastic Compute Cloud (EC2) web application that will be upgraded to its latest version within the next three months. The plan is to place web data in Amazon Simple Storage Service (S3) buckets. Your current application configuration receives about 10,000 reads per second. You now need to leverage the parallelization of a prefix on your Amazon S3 bucket.\n\nHow many prefixes would you need to attain 22,000 reads per second using one S3 bucket?",
+            "options": [
+                "2 prefixes",
+                "3 prefixes",
+                "4 prefixes",
+                "9 prefixes"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Amazon S3 supports at least 5,500 GET/HEAD requests per second per partitioned prefix. Dividing 22,000 reads per second by 5,500 reads per second per prefix equals 4 prefixes."
+        },
+        {
+            "id": 5,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer engineer and you are working with several tables within an Amazon DynamoDB database. The application will be reading three tables with millisecond read response times. Inserts, updates, and deletes will be implemented 3% of the time and only during maintenance times.\n\nWhat should you do to ensure a hyper-response time?",
+            "options": [
+                "Remove all indexes associated with those three tables.",
+                "Shutdown one of the cluster nodes that houses those three tables.",
+                "Enable DynamoDB Accelerator.",
+                "All three tables should be truncated before the application attempts to read any data."
+            ],
+            "correctAnswer": 2,
+            "explanation": "Amazon DynamoDB Accelerator (DAX) is a fully managed, in-memory cache for DynamoDB that reduces read response times from single-digit milliseconds down to microseconds, making it ideal for read-heavy workloads."
+        },
+        {
+            "id": 6,
+            "type": "multiple-choice",
+            "question": "An AWS developer on your team needs to improve the company’s storage application by adding caching through ElastiCache for Memcached. You have analyzed the existing data access patterns for the system and have asked the developer to implement lazy loading. Which pseudocode will be the correct way to perform lazy loading?",
+            "options": [
+                "save_cust(cust_id, data)\n   cust_record = db.query(\"SELECT Details FROM Customer WHERE ID == {0}\", cust_id)\n   if (cust_record != NULL)\n      cache.set (cust_id, cust_record)\nreturn success",
+                "get_cust(cust_id)\n   cust_record = cache.get(cust_id)\n   \n   if (cust_record == null)\n          cust_record = db.query(\"SELECT * FROM Customer WHERE id = {0}\", cust_id)\n      cache.set(cust_id, cust_record)\n    \nreturn cust_record",
+                "save_cust(cust_id, data)\n   cust_record = db.query(\"UPDATE Customer WHERE id = {0}\", cust_id, data)\n   cache.set(cust_id, cust_record, 300)\n\nreturn success",
+                "save_cust(cust_id, data)\n   cust_record = db.query(\"UPDATE Customer WHERE id = {0}\", cust_id, data)\n   cache.set(cust_id, cust_record)\n\nreturn success"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Lazy loading checks the cache first during a read (get_cust). On a cache miss (cust_record == null), it queries the database and populates the cache with cache.set(cust_id, cust_record) for future reads."
+        },
+        {
+            "id": 7,
+            "type": "multiple-choice",
+            "question": "What Amazon AWS CLI executable can be used to delete a tag on an elastic file system?",
+            "options": [
+                "delete-tags",
+                "acm",
+                "ec2",
+                "reset-instance-attribute"
+            ],
+            "correctAnswer": 0,
+            "explanation": "The AWS CLI command 'aws efs delete-tags' removes specified tag keys from an Amazon Elastic File System (EFS) resource."
+        },
+        {
+            "id": 8,
+            "type": "multiple-choice",
+            "question": "You are a database DevOps engineer and you are currently supporting an on-premises database that houses hundreds of lines of PostgreSQL code for maintaining the database. You are going to migrate the current database to the cloud by the end of the year. You need to make sure that the process is easy, and you were told to make minimal changes to the current PostgreSQL scripts.\n\nWhat is the best AWS solution to meet this requirement?",
+            "options": [
+                "Migrate the database to Amazon RDS for PostgreSQL.",
+                "Migrate the database to an Amazon RDS for MySQL instance.",
+                "Migrate the database to an IBM DB2 environment.",
+                "Migrate the database to an EC2 instance and install Amazon RDS using Oracle."
+            ],
+            "correctAnswer": 0,
+            "explanation": "Amazon RDS for PostgreSQL runs the native PostgreSQL database engine, allowing you to migrate your existing database and hundreds of lines of PostgreSQL scripts into AWS with minimal or zero code changes."
+        },
+        {
+            "id": 9,
+            "type": "multiple-choice",
+            "question": "You are working with an insurance company to create a sales database system using AWS. You need to create a loosely coupled architecture to update the sales database after each monthly payment by a customer with processing for retries. What would be the best way to do this?",
+            "options": [
+                "Use AWS Lambda functions to update an SQS message queue for sales and Amazon Aurora databases for sales and customers",
+                "Use an Amazon S3 hosted HTML page that records customer inputs into an XLS sheet which is processed using a custom Python app",
+                "Create a single monolithic application on a fleet of EC2 instances that connect to the internet using SSH",
+                "Create a synchronous message passing system using Amazon EC2 instances and Amazon Aurora databases for sales and customers"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Pairing AWS Lambda with an Amazon SQS queue decouples monthly payment events from database writes and automatically retries failed messages via SQS visibility timeouts before persisting updates to Amazon Aurora."
+        },
+        {
+            "id": 10,
+            "type": "multiple-select",
+            "question": "You are working for Super-Fast Telecom Company as a developer. You need to deploy a local intranet site based on WordPress. The CEO wants future administration to be kept to a minimum. He also wants the database to be in the cloud.\n\nWhich AWS resources should you use? (Choose all that apply.)",
+            "options": [
+                "AWS Lambda",
+                "Amazon RDS",
+                "AWS Elastic Beanstalk",
+                "Amazon EKS",
+                "Amazon S3",
+                "Amazon Athena",
+                "Amazon EC2"
+            ],
+            "correctAnswer": [
+                1,
+                2
+            ],
+            "explanation": "AWS Elastic Beanstalk is a PaaS service that deploys and scales PHP applications like WordPress with minimal administration, while Amazon RDS provides a managed relational database (such as MySQL) in the cloud."
+        },
+        {
+            "id": 11,
+            "type": "multiple-choice",
+            "question": "You are working within your AWS infrastructure using Oracle RDS. Your application functionality has been sluggish during high peak times. You notice that CPU resources are over 80% on your back-end AWS database. The database activity appears to be processing hundreds of analytical business reports during this time.\n\nWhat is the cheapest way to mitigate this issue within your AWS infrastructure?",
+            "options": [
+                "Implement Amazon ElastiCache for your business reporting needs.",
+                "Create a read replica of your primary database and move reporting to the read replica.",
+                "Dynamically increase the EC2 instance size to house larger CPUs.",
+                "Execute processes during off-hours as a long-term solution."
+            ],
+            "correctAnswer": 1,
+            "explanation": "Creating an Amazon RDS Read Replica offloads read-heavy analytical business reporting from your primary Oracle RDS instance, lowering primary CPU utilization cost-effectively without rewriting the application."
+        },
+        {
+            "id": 12,
+            "type": "multiple-choice",
+            "question": "You are a young developer and have been tasked with designing a high-performance database that will work with AWS Microservices. Your application will pull data directly from objects within the database and will not have a need to join tables. It will also pull data directly from specific data stores.\n\nWhat is the correct database recommendation based on using AWS Microservices?",
+            "options": [
+                "MySQL",
+                "DB2",
+                "DynamoDB",
+                "PostgreSQL"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Amazon DynamoDB is a fully managed, serverless NoSQL database built for microservices that require single-digit millisecond direct key-value/document lookups without relational table joins."
+        },
+        {
+            "id": 13,
+            "type": "multiple-choice",
+            "question": "You work as an AWS developer for a digital publishing company. You need to create a Lambda function that reads text files stored on an Amazon Simple Storage Service (S3) bucket and converts them to pdf files. How should you ensure the Lambda function has the correct permissions for this task?",
+            "options": [
+                "Create new environment variables for storing the credentials for S3 bucket access and then hard code these in the Lambda function",
+                "Use AWS IAM to create a Lambda execution role, attach an IAM policy to it, and assign the Lambda execution role to the function",
+                "Utilize AWS Transfer Family with Amazon S3 and Elastic File System (EFS) to read and convert text files",
+                "Create a DynamoDB table for text file data and create an event source mapping for reading items from the DynamoDB s"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Assigning an IAM execution role with a least-privilege S3 policy to the Lambda function provides automatic temporary credentials at runtime without hardcoding static keys."
+        },
+        {
+            "id": 14,
+            "type": "multiple-choice",
+            "question": "You are using AWS Lambda code for testing an application and to keep the deployment package size down, you haven’t included dependencies in the deployment file. Another developer testing the application from a remote location cannot run the Lambda function due to the unavailability of the dependencies. How will you resolve this issue?",
+            "options": [
+                "Create a compressed archive with the missing dependencies and include it in the package",
+                "Modify the Lambda function to change the code for adding dependencies",
+                "Use environmental variables to store links to the missing dependencies",
+                "Attach a layer with the dependencies to the Lambda function"
+            ],
+            "correctAnswer": 3,
+            "explanation": "AWS Lambda Layers let you package libraries and runtime dependencies separately from your function code and attach them to the function, keeping your deployment package small while making dependencies available in /opt."
+        },
+        {
+            "id": 15,
+            "type": "multiple-choice",
+            "question": "You are working for Super-Fast Consulting Corporation ABC as a consultant. Your customer wants to deploy the work scale information page that displays information about the products that can only be ordered by phone.\n\nWhat AWS service will meet this requirement?",
+            "options": [
+                "Amazon S3",
+                "AWS Amazon Elastic Container Service",
+                "AWS Elastic Beanstalk",
+                "AWS Lambda",
+                "AWS EC2"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Amazon S3 static website hosting provides a serverless, low-cost, highly scalable way to host static informational web pages that do not require server-side processing."
+        },
+        {
+            "id": 16,
+            "type": "multiple-choice",
+            "question": "You are working on developing an efficient communication mechanism between front end web applications and backend integrations on AWS. You need to modify each communication from backend integrations before these are sent back to clients. What will you need to do for this?",
+            "options": [
+                "Override the status codes of the APIs using a mapping template",
+                "Perform API Gateway-specific API integration for REST APIs and HTTP APIs using API Gateway extensions",
+                "Enforce validation rules on API requests using API Gateway",
+                "Modify the request path, query strings, headers, and status codes for API requests and responses"
+            ],
+            "correctAnswer": 3,
+            "explanation": "Amazon API Gateway lets you intercept and transform incoming requests and outgoing backend integration responses—including paths, query strings, headers, status codes, and payloads—before returning them to clients."
+        },
+        {
+            "id": 17,
+            "type": "multiple-choice",
+            "question": "You are working for Super-Fast Consulting Corporation LTD as a developer. You created an S3 bucket and uploaded the file index.html, as follows:\n\nYou would like to make it publicly available.\n\nWhat is your next step?",
+            "options": [
+                "Click Permissions",
+                "Click Make public",
+                "Click Properties",
+                "Click Select from",
+                "Clear Block all public access on the bucket level"
+            ],
+            "correctAnswer": 4,
+            "explanation": "New S3 buckets enable 'Block all public access' by default, which overrides bucket policies and ACLs. You must clear 'Block all public access' at the bucket level before making objects publicly accessible."
+        },
+        {
+            "id": 18,
+            "type": "multiple-choice",
+            "question": "You are working for Super-Fast Consulting Corporation LTD as a young developer. You develop this Lambda Function:\n\nYou execute the Lambda function as follows:\n\nhttps://qvwtafel4e.execute-api.us-east-1.amazonaws.com/default/app04\n\nWhat are the results of executing the Lambda function?",
+            "options": [
+                "the IP address and Hostname of AWS Lambda app04",
+                "The code has syntax errors",
+                "the IP address and Hostname of a client connection",
+                "the IP address and Hostname of API Gateway"
+            ],
+            "correctAnswer": 0,
+            "explanation": "The Python socket.gethostname() and socket.gethostbyname() calls execute inside the AWS Lambda sandbox container (returning its internal 169.254.x.x address and hostname), while API Gateway proxies the request transparently."
+        },
+        {
+            "id": 19,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer working in a hybrid database environment that currently supports Oracle in an Amazon Elastic Compute Cloud (EC2) environment. You are in the design phase and working on a process to move your database to an Amazon DynamoDB. You want to make sure that you configure the secondary indexes appropriately within your Amazon DynamoDB database.\n\nWhich of the following is the correct method for configuring secondary indexes?",
+            "options": [
+                "Add indexes to tables with high DML activity.",
+                "Remove indexes to allow full table scans.",
+                "Create multiple indexes to increase performance.",
+                "Keep the number of indexes to a minimum."
+            ],
+            "correctAnswer": 3,
+            "explanation": "Every secondary index in DynamoDB consumes additional storage and write throughput when base table items are modified. Keeping the number of indexes to a minimum avoids unnecessary write amplification and cost."
+        },
+        {
+            "id": 20,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer working with a DynamoDB database. You have now configured your table to use on-demand capacity mode. You are working on a high-performance application process with a previous peak read of 8,000 consistent reads.\n\nWhat is the peak reads per second of all subsequent reads regarding traffic flow?",
+            "options": [
+                "50%",
+                "No change",
+                "6 read capacity units",
+                "16,000"
+            ],
+            "correctAnswer": 3,
+            "explanation": "DynamoDB on-demand capacity mode immediately accommodates up to double (2x) your previous peak traffic without throttling, allowing 2 x 8,000 = 16,000 consistent reads per second."
+        },
+        {
+            "id": 21,
+            "type": "multiple-choice",
+            "question": "You are working for a Web services company that is creating a new web application that needs users to be able to write comments and receive instant feedback. How should you implement this?",
+            "options": [
+                "Use AWS STS to perform role-switching for S3 bucket access for the application",
+                "Utilize AWS Transfer Family with Amazon S3 and EFS",
+                "Use a WebSocket API with Amazon API Gateway with an AWS Lambda function for a backend and Amazon DynamoDB to store data",
+                "Set up automatic traffic routing using Global Accelerator"
+            ],
+            "correctAnswer": 2,
+            "explanation": "An Amazon API Gateway WebSocket API enables persistent, bidirectional real-time messaging between clients and the backend, backed by AWS Lambda for route processing and Amazon DynamoDB for storing connection IDs and comments."
+        },
+        {
+            "id": 22,
+            "type": "multiple-choice",
+            "question": "As an AWS developer you are tasked with monitoring memory utilization of four production EC2 instances that are running Windows operating systems. You know you are going to use the Amazon CloudWatch alarm, but you need to figure out what you are going to do first.\n\nWhat is the first step in configuring memory utilization using Amazon CloudWatch?",
+            "options": [
+                "Publish a test message using Amazon SNS",
+                "Use AWS CLI to configure a new SNS topic notification",
+                "Use AWS CloudFormation to configure a new SNS topic notification",
+                "Configure and subscribe to a SNS topic notification"
+            ],
+            "correctAnswer": 3,
+            "explanation": "The first step is to configure and subscribe to an Amazon SNS topic notification so you have an active notification endpoint ready when creating the CloudWatch alarm."
+        },
+        {
+            "id": 23,
+            "type": "multiple-choice",
+            "question": "You are an AWS DevOps engineer for a company that has hundreds of physical servers. You are tasked with migrating an on-premises application to the AWS Cloud infrastructure. The on-premises application server has 8 Intel processors and 64 GB of physical memory. You see that over the weekend there are CPU spikes due to a large amount of activity due to normal business activity and during the week you traditionally have low activity and low server resources. You notice that the application code houses session state information which is more than likely the primary issue.\n\nHow can you leverage the AWS infrastructure to solve this problem?",
+            "options": [
+                "Use Amazon ElastiCache.",
+                "Manually distribute session data to the other on-premises applications.",
+                "Load session data into S3 buckets.",
+                "Implement encryption on the session data, whether AWS Cloud or on-premises."
+            ],
+            "correctAnswer": 0,
+            "explanation": "Offloading session state from local server memory into Amazon ElastiCache makes the application tier stateless, allowing EC2 Auto Scaling to scale capacity smoothly during weekend traffic spikes."
+        },
+        {
+            "id": 24,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer for an over-the-top (OTT) platform. You need to design a new video streaming application that performs video processing tasks using multiple services on AWS. What kind of architecture should you use to ensure a system that is scalable, fault-tolerant, and extensible?",
+            "options": [
+                "Use a choreography-based architecture to fanout messages to multiple subscribers",
+                "Build a monolithic application and link each service’s functions to the other services",
+                "Use an orchestration-based architecture with a service-controller working with each service",
+                "Create a tightly coupled architecture with each service taking inputs from another service’s outputs"
+            ],
+            "correctAnswer": 0,
+            "explanation": "A choreography-based pub/sub architecture (such as Amazon SNS fanning out messages to multiple SQS queues) decouples video processing services so each scales independently, isolates faults, and lets new subscribers be added easily."
+        },
+        {
+            "id": 25,
+            "type": "multiple-choice",
+            "question": "You are designing a database application on AWS Cloud and need to use Lambda functions to perform various functions with database tables stored on AWS. For this you need to connect with the database using credentials. How would you store these credentials?",
+            "options": [
+                "Store the credentials as an encrypted text file on an Amazon S3 bucket",
+                "Store the database credentials as environment variables",
+                "Create an event source mapping for the Lambda function to the database stream using an ARN",
+                "Use AWS Secrets Manager to store the database credentials"
+            ],
+            "correctAnswer": 3,
+            "explanation": "AWS Secrets Manager securely encrypts database credentials at rest using KMS, retrieves them dynamically at runtime via IAM permissions, and supports automated credential rotation."
+        },
+        {
+            "id": 26,
+            "type": "multiple-choice",
+            "question": "You are developing an application for a music database using AWS and have to set up a system utilizing multiple AWS Regions and Availability Zones. You are analyzing the different database consistency models available in DynamoDB. Which of these is a limiting feature of strongly consistent reads in DynamoDB?",
+            "options": [
+                "Strongly consistent reads are not affected by network delays",
+                "More throughput capacity is needed for strongly consistent reads over eventually consistent reads during network outages",
+                "Strongly consistent reads have low latency when read requests do not reach the leader node on the first try",
+                "Strongly consistent reads are supported on global secondary indexes"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Strongly consistent reads in DynamoDB require twice as much read throughput capacity (1 RCU per 4 KB vs. 0.5 RCU for eventually consistent reads), can suffer higher latency or unavailability during network delays/outages, and are not supported on Global Secondary Indexes."
+        },
+        {
+            "id": 27,
+            "type": "multiple-choice",
+            "question": "You are working for a telecommunications company as an AWS developer. The company has various private subnets in its network that have storage and compute resources in them. You need to use a Lambda function for accessing these private resources like DynamoDB tables. How should you do this?",
+            "options": [
+                "Set the execution role and configure the subnet in the VPC settings for the Lambda function",
+                "Create a new VPC with an AWS Batch computing environment in it",
+                "Use VPC endpoints with AWS PrivateLink to connect to Partner services",
+                "Create an event source mapping for the Lambda function to the DynamoDB stream using an ARN"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Configuring the VPC settings (private subnets and security groups) on the Lambda function alongside an IAM execution role with VPC ENI and resource permissions enables Lambda to connect to private VPC resources."
+        },
+        {
+            "id": 28,
+            "type": "multiple-choice",
+            "question": "You are working for Super-Fast Consulting Corporation LTD as a young developer. You are working on the development of the following function:\n\nYou see that it is working correctly because the Execution Result status says succeeded, but multiple JIRA tickets are being opened because testers cannot invoke the function as a web service.\n\nAs the developer, how would you modify the app04 function?",
+            "options": [
+                "Modify permissions.",
+                "Add an http Lambda GET request.",
+                "Add destination.",
+                "Move to an S3 bucket."
+            ],
+            "correctAnswer": 1,
+            "explanation": "Adding an HTTP trigger (such as an API Gateway endpoint or Lambda Function URL accepting HTTP GET requests) exposes the Lambda function as a web service so testers can invoke it over HTTP."
+        },
+        {
+            "id": 29,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer creating a Lambda function for an e-commerce application that has high performance requirements. Which of these parameters will you need to configure to ensure that scaling can happen for the function without noticeable change in latency?",
+            "options": [
+                "Change the Lambda function’s configuration by modifying the runtime identifier",
+                "Specify concurrency for the function using the Lambda console",
+                "Change the value of the timeout for the function to 15 seconds",
+                "Configure Amazon SQS as a destination for invocation records for events that fail"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Configuring Provisioned Concurrency in the Lambda console keeps execution environments pre-initialized and warm, preventing cold-start latency spikes when traffic scales rapidly."
+        },
+        {
+            "id": 30,
+            "type": "multiple-choice",
+            "question": "You are developing an online shopping database system on AWS. You need to design partition keys for DynamoDB so there is optimal usage of a table’s provisioned throughput. Which of these partition key values represents good uniformity?",
+            "options": [
+                "Status Code for a few possible status codes",
+                "User ID for applications with a large number of users",
+                "Transaction ID of purchases",
+                "Date of item creation"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Using User ID in an application with a large number of users provides high cardinality and even request distribution across partitions, maximizing provisioned throughput utilization without hot partitions."
+        },
+        {
+            "id": 31,
+            "type": "multiple-choice",
+            "question": "You are working as an AWS developer for a retail company that sells clothing accessories through a mobile app. The app uses AWS Lambda and Amazon DynamoDB for its operations. You need to ensure idempotency in your shopping transactions. How should you do this?",
+            "options": [
+                "Create a dead letter queue for the transactions using the Amazon SQS console",
+                "Stop the transaction in Lambda if there is an existing transaction ID matching the new one",
+                "Execute the transaction in Lambda if there is an existing transaction ID matching the new one",
+                "Set the maximum delay interval for retries based on transaction errors"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Checking for a previously recorded transaction ID (such as with a DynamoDB conditional write) and stopping execution in Lambda if it already exists prevents duplicate charges or orders during retries."
+        },
+        {
+            "id": 32,
+            "type": "multiple-choice",
+            "question": "You work for an e-commerce company as an AWS developer. The company has an e-commerce website that needs to run various services, such as order fulfillment and checkout. For this, you need to create a single access point that can be used for grouping multiple endpoints, which include email addresses, AWS Lambda functions, and Amazon SQS. How should you do this?",
+            "options": [
+                "Implement idempotency in the Lambda functions used in the system",
+                "Create an application for each endpoint and run them on multiple EC2 instances",
+                "Invoke a Lambda function in debug mode and attach a debugger to it",
+                "Use the AWS SDK for Java to create an SNS topic"
+            ],
+            "correctAnswer": 3,
+            "explanation": "An Amazon SNS topic acts as a single logical access point that fans out messages simultaneously to multiple heterogeneous subscriber endpoints, including email addresses, AWS Lambda functions, and Amazon SQS queues."
+        },
+        {
+            "id": 33,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer for a financial services company. You are using DynamoDB for a client transaction processing system. You need to use a Lambda function to process items in a DynamoDB stream. How should you do this?",
+            "options": [
+                "Store the items from the DynamoDB stream in an Amazon S3 bucket and configure lifecycle management for the stored objects",
+                "Create an event source mapping for the Lambda function to the DynamoDB stream using an ARN",
+                "Create separate Lambda functions for each item in the DynamoDB stream using a fixed batch size",
+                "Have the Lambda function read events from Amazon SQS and store the results in a DynamoDB table"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Configuring an event source mapping with the DynamoDB stream's ARN allows AWS Lambda to automatically poll stream shards and invoke your function with batches of item change records."
+        },
+        {
+            "id": 34,
+            "type": "multiple-choice",
+            "question": "You are developing a serverless application using AWS Lambda for a banking company on AWS Cloud. What will you need to do to verify your application is working correctly locally, and to make any necessary changes before you package and deploy it to AWS Cloud?",
+            "options": [
+                "Use AWS SAM CLI to invoke a Lambda function in debug mode and attach a debugger to it",
+                "Upload the application code files to an Amazon S3 bucket and use intelligent tiering",
+                "Use Amazon API Gateway for overriding all status codes for APIs used by the application",
+                "Create a new EC2 instance that runs the application code from the Lambda function"
+            ],
+            "correctAnswer": 0,
+            "explanation": "The AWS SAM CLI lets you emulate the Lambda runtime locally via Docker, invoke functions in debug mode (--debug-port), and attach an IDE debugger to test and fix code before deploying to AWS."
+        },
+        {
+            "id": 35,
+            "type": "multiple-choice",
+            "question": "You work for a marketing company that needs to perform analytical processing on massive volumes of user data streamed in near real-time from sources like social media to get more insights into improving business processes. How should you design an architecture for this system?",
+            "options": [
+                "Use AWS Snow Family for loading data into S3 buckets and then store customer data in a DynamoDB database using Amazon Athena for business insights",
+                "Store all user data using Amazon S3 Intelligent-Tiering and then run customized analytical programs running on Amazon EC2 instances for deriving customer insights",
+                "Import data using Amazon MSK, Lambda, and Kinesis Data Firehose, use AWS Glue to process the data, load data that is transformed into Amazon Redshift, and create a business report in Amazon QuickSight",
+                "Analyze the data using Amazon Rekognition and then use Amazon Comprehend for providing key insights"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Amazon MSK, AWS Lambda, and Kinesis Data Firehose ingest near real-time streams, AWS Glue performs serverless ETL transformations, Amazon Redshift stores the structured analytical data warehouse, and Amazon QuickSight generates business intelligence reports."
+        },
+        {
+            "id": 36,
+            "type": "multiple-choice",
+            "question": "You are working for Super-Fast Consulting Corporation LTD as a senior developer. Your junior developer colleague from Poland needs your advice on how to design part of the customer application that needs to store user profiles. The CEO prefers PaaS services, even though it elevates the price.\n\nWhich AWS service will you recommend for this requirement?",
+            "options": [
+                "Amazon Lex",
+                "AWS Lambda",
+                "AWS Glue",
+                "Amazon Cognito"
+            ],
+            "correctAnswer": 3,
+            "explanation": "Amazon Cognito User Pools provide a managed PaaS user directory that handles user sign-up, authentication, and storage of standard and custom user profile attributes."
+        },
+        {
+            "id": 37,
+            "type": "multiple-choice",
+            "question": "You are leading a team of developers using AWS for software development. You need to set up a continuous delivery (CD) system for writing and running test code using AWS services in the most efficient way possible. You also need to ensure that access to the AWS services is done using IAM policies and roles. How would you design a system for this?",
+            "options": [
+                "Create a testing pipeline with CodePipeline and create a build team for code builds",
+                "Test and build the code by a single developer using individual Lambda functions for each code file",
+                "Create a testing pipeline with CodePipeline and use CodeBuild for build automation",
+                "Test the code manually using a Lambda editor and use CodeBuild for build automation"
+            ],
+            "correctAnswer": 2,
+            "explanation": "AWS CodePipeline automates end-to-end release workflows while AWS CodeBuild compiles code and runs automated test suites, with both services using IAM roles and policies for secure access."
+        },
+        {
+            "id": 38,
+            "type": "multiple-choice",
+            "question": "You are designing a microservices-based architecture that requires a highly scalable data store for providing persistent data. You need to select a data store that can provide a non-relational database solution with massive levels of scalability. Which of these AWS services should you use for this requirement?",
+            "options": [
+                "DynamoDB",
+                "Amazon Aurora",
+                "MySQL",
+                "Oracle"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Amazon DynamoDB is a serverless, non-relational (NoSQL) database engineered for microservices that require massive horizontal scalability and consistent single-digit millisecond performance."
+        },
+        {
+            "id": 39,
+            "type": "multiple-select",
+            "question": "You are working for Super-Fast Video Company as an architect. You plan to implement a video on-demand service. The CEO wants you to create a dedicated fast and reliable custom database that must be used for these services. During the design, you must include a count of all movie files and must be independent of other processes on the system.\n\nWhich AWS services should you choose? (Choose all that apply.)",
+            "options": [
+                "Amazon RDS",
+                "Amazon S3",
+                "AWS Lambda",
+                "Amazon EC2",
+                "Amazon Athena",
+                "AWS Elastic Beanstalk"
+            ],
+            "correctAnswer": [
+                1,
+                2,
+                3,
+                5
+            ],
+            "explanation": "AWS Elastic Beanstalk deploys and scales the video on-demand web application, Amazon EC2 hosts the dedicated custom database, Amazon S3 stores the video files as objects, and AWS Lambda runs independent serverless code to count the video files."
+        },
+        {
+            "id": 40,
+            "type": "multiple-choice",
+            "question": "You are a developer for a large company that stores data within the Amazon S3 infrastructure. Your original application has been limited to adding data to the Amazon S3 by 1,500 requests per second. It also has a limitation of 2,500 data retrieval requests per second. You are working on a new application that will allow double those rates for adding and retrieving data.\n\nWhat configuration changes within the Amazon S3 infrastructure need to be made for the new application release?",
+            "options": [
+                "Add a prefix to the S3 bucket.",
+                "Nothing, the Amazon S3 can already handle those increased application rates.",
+                "Enable versioning within the appropriate Amazon S3 bucket.",
+                "Add MFA to connections accessing the Amazon S3 bucket."
+            ],
+            "correctAnswer": 1,
+            "explanation": "Doubling the rates produces 3,000 writes/sec and 5,000 reads/sec, both of which sit comfortably within Amazon S3's built-in single-prefix limits of 3,500 PUT/POST/DELETE/COPY requests/sec and 5,500 GET/HEAD requests/sec."
+        },
+        {
+            "id": 41,
+            "type": "multiple-choice",
+            "question": "You need to manage several AWS services on a large project. You need to implement load balancing on two different applications. You also need to monitor the overall health of the EC2 application servers while simultaneously gather capacity metrics.\n\nWhich of the following Amazon services will help you accomplish this task?",
+            "options": [
+                "AWS Database Migration Service",
+                "AWS Elastic Beanstalk",
+                "Amazon Cognito",
+                "AWS Lambda"
+            ],
+            "correctAnswer": 1,
+            "explanation": "AWS Elastic Beanstalk automatically provisions Elastic Load Balancing across application environments and includes Enhanced Health Monitoring and CloudWatch capacity metrics for EC2 application servers."
+        },
+        {
+            "id": 42,
+            "type": "multiple-choice",
+            "question": "You are working for Super-Fast Telecom Company as a billing analyst. All billing data files are stored in CSV format within multiple S3 buckets.\n\nYour data looks like the following:\n\nFrom time to time you need to extract data only for one CORRESP_TYPE from a particular file.\n\nWhat is your best option?",
+            "options": [
+                "Use S3 Select",
+                "Implement AWS Lambda",
+                "Implement Amazon RDS",
+                "Implement Amazon Athena"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Amazon S3 Select lets you run simple SQL expressions directly against an individual CSV object in S3 to retrieve only the matching rows without downloading the whole file or provisioning external databases."
+        },
+        {
+            "id": 43,
+            "type": "multiple-choice",
+            "question": "You are a cloud solutions architect for an Ad Tech company and are developing a system design for storing their marketing data. The company has a new app in development, and they need an efficient way to store clickstreams and user events as well as a way to handle high concurrency of up to 1 million requests a second with millions of users a day. What development strategy should you use for this?",
+            "options": [
+                "Use a MySQL database cluster for storing all clickstream and user event data.",
+                "Store clickstream data using RDS and user event data in S3 buckets.",
+                "Use instance store volumes to store clickstream data and EBS volumes for user event data.",
+                "Store clickstream and user event data in DynamoDB tables."
+            ],
+            "correctAnswer": 3,
+            "explanation": "Amazon DynamoDB scales horizontally on demand to handle millions of concurrent requests per second with single-digit millisecond latency, making it ideal for high-volume Ad Tech clickstreams and user events."
+        },
+        {
+            "id": 44,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer working for a digital publishing company that has stored large amounts of older media data on Amazon S3. You have stored a large number of media files in Amazon S3 Standard buckets that should be archived until future use for reducing storage costs. What kind of storage solution should you implement for this?",
+            "options": [
+                "Move the objects to S3 Standard-IA through an S3 Lifecycle rule",
+                "Perform immediate deletion of objects through an S3 Lifecycle rule",
+                "Move the objects to S3 Glacier Flexible Retrieval through an S3 Lifecycle rule",
+                "Run SSE on all objects stored on S3 Standard buckets"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Using an S3 Lifecycle rule to transition older media files to Amazon S3 Glacier Flexible Retrieval dramatically lowers storage costs while preserving durability for long-term archiving until future use."
+        },
+        {
+            "id": 45,
+            "type": "multiple-choice",
+            "question": "You are an AWS developer for a multimedia company that has a microblogging app that contains user uploaded text, images, and videos. You need to create a system to store an unlimited amount of multimedia and have metadata for them. You also need to implement an archiving and analytics system for the stored data. How would you implement this requirement on AWS?",
+            "options": [
+                "Move data from on-premises systems to the AWS Cloud using Snowball Edge",
+                "Use Direct Connect to connect to Amazon EFS",
+                "Store the data on EC2 instance store volumes",
+                "Use Amazon S3 buckets for storing multimedia data"
+            ],
+            "correctAnswer": 3,
+            "explanation": "Amazon S3 provides unlimited object storage with built-in key-value object metadata, S3 Lifecycle archival tiers (such as S3 Glacier), and native integration with analytics services like Amazon Athena and AWS Glue."
+        },
+        {
+            "id": 46,
+            "type": "multiple-choice",
+            "question": "You work as an AWS developer for a financial services company. The company needs to develop an application that performs transaction processing and protects sensitive customer data. The application will need to support CRUD operations with immutable change tracking and cryptographic tools to ensure system integrity. How should you engineer the solution?",
+            "options": [
+                "Use Amazon Aurora for the database with CRUD operations done by Amazon SQS",
+                "Use Amazon SNS to create a topic for CRUD operations and publish topic messages to Lambda functions",
+                "Use EC2 instances with specialized cryptographic applications for transaction checking and instance store volumes for storing the database",
+                "Use Amazon QLDB for the database with CRUD operations done by AWS Lambda and API Gateway"
+            ],
+            "correctAnswer": 3,
+            "explanation": "Amazon Quantum Ledger Database (QLDB) provides an immutable, append-only journal with cryptographic SHA-256 verification for transaction history, paired with API Gateway and AWS Lambda for serverless CRUD operations."
+        },
+        {
+            "id": 47,
+            "type": "multiple-choice",
+            "question": "You are creating AWS Lambda functions for use in cutting edge scientific applications that need very efficient levels of computing. For this, you need a system that can be implemented in the development process that accounts for the trade-off between cost and performance for your Lambda functions. How should you set up this solution?",
+            "options": [
+                "Analyze 12 months of historical data related to Lambda usage using AWS Cost Explorer",
+                "Use AWS Simple Monthly Calculator to get a monthly cost estimate of AWS Lambda usage",
+                "Implement CI/CD processes to use the AWS Lambda Power Tuning Tool",
+                "Get programmatic access to AWS pricing data for Lambda functions using AWS Pricing API"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Integrating the open-source AWS Lambda Power Tuning Tool into your CI/CD pipeline automatically benchmarks your Lambda function across multiple memory configurations to find the optimal balance between cost and execution speed."
+        },
+        {
+            "id": 48,
+            "type": "multiple-choice",
+            "question": "You are an AWS DevOps engineer and are tasked with determining the type of relational database system (RDBMS) to use with the following database requirements:\n\nMicrosecond response time\nRead intensive\nIn-memory component\nCost sensitive\nWhich option would best meet this requirement?",
+            "options": [
+                "Amazon Oracle Read Replica",
+                "Amazon DynamoDB using DAX",
+                "Amazon MySQL",
+                "Amazon PostgreSQL"
+            ],
+            "correctAnswer": 1,
+            "explanation": "Amazon DynamoDB with DynamoDB Accelerator (DAX) provides a fully managed, in-memory cache that delivers microsecond read response times while reducing read capacity costs for read-intensive workloads."
+        }
+    ]
+}
