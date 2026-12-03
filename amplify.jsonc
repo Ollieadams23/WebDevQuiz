@@ -1,6 +1,7 @@
 {
   "name": "webdevquiz",
   "deploy": {
+    "build": "",
     "output_directory": "."
   }
 }
