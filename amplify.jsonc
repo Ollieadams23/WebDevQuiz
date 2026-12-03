@@ -1,7 +1,9 @@
 {
   "name": "webdevquiz",
   "deploy": {
-    "build": "",
+    "install": "echo no-install",
+    "build": "echo no-build",
     "output_directory": "."
   }
 }
+
