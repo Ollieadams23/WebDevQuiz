@@ -1,0 +1,517 @@
+{
+  "category": "AWS Deployment and Development",
+  "questions": [
+    {
+      "id": 1,
+      "type": "multiple-choice",
+      "question": "You are a system operations administrator. Your company is placing performance data in several Amazon Simple Storage Service (S3) buckets within their AWS infrastructure. Your job is to analyze the data while it still exists within the S3 environment using a serverless SQL solution. Which AWS Service will help you meet this requirement?",
+      "options": [
+        "Amazon DynamoDB",
+        "Amazon RDS",
+        "Amazon Athena",
+        "Amazon Redshift"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Amazon Athena is a serverless interactive query service that lets you analyze data directly in Amazon S3 using standard SQL without managing servers or running large ETL jobs."
+    },
+    {
+      "id": 2,
+      "type": "multiple-choice",
+      "question": "You are developing a REST API on API Gateway that contains various AWS resources and methods that integrate with several backend HTTP endpoints and Lambda functions. You need to configure an API deployment stage to interact with these multiple backend endpoints. How would you do this in the most efficient way possible?",
+      "options": [
+        "Use AWS AppConfig to configure, validate, deploy, and monitor the application configuration.",
+        "Use VPC endpoints with AWS PrivateLink to connect to multiple services.",
+        "Create a resource policy to ensure the APIs allow access only to an IAM user.",
+        "Define a stage variable in the stage configuration and then set its value as a URL string."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Stage variables in API Gateway act as environment variables for each deployment stage, allowing you to reuse the same API setup while dynamically pointing HTTP integrations to different backend endpoint URLs per stage."
+    },
+    {
+      "id": 3,
+      "type": "multiple-choice",
+      "question": "You are working as a developer for the Nutex Corporation. A young developer prepared the CloudFormation script that creates an Amazon Elastic Compute Cloud (EC2) instance and automatically installs software from GitHub. The tester reported that the CloudFormation script does not work as expected. You look through the code of CloudFormation.yaml and see the following:\n\nUserData: !Base64\n   'Fn::Sub': |\n          #!/bin/bash\n          apt-get update\n          echo \"Install package manager for Python packages\"\n          apt-get install python-pip -y\n          echo \"Install AWS CF helper scripts\"\n          apt-get update install -y mc\n          curl https://get.docker.com -o /tmp/docker-installer.sh\n          chmod +x /tmp/docker-installer.sh\n          sudo /tmp/docker-installer.sh\n          sudo systemctl enable --now docker\n          sudo curl -L \"https://github.com/docker/compose/releases/download/1.27.0/docker-compose-$(uname -s)-$(uname -m)\" -o /usr/local/bin/docker-compose\n          cfn-init --region ${AWS::Region} --stack ${AWS::StackId} --resource PublicServer\n          echo \"All done send success signal\"\n          cfn-signal --region ${AWS::Region} --stack ${AWS::StackId} --resource PublicServer --exit-code $?\n\nWhat is an easy solution to help you find coding issues within a YAML file?",
+      "options": [
+        "Increase Monitoring time in Rollback configuration.",
+        "Change the extension from .json to yml.",
+        "Add a statement to install CloudFormation helper scripts.",
+        "Rename CloudFormation.yaml to appspec.yml."
+      ],
+      "correctAnswer": 2,
+      "explanation": "The UserData script attempts to invoke cfn-init and cfn-signal without first installing the aws-cfn-bootstrap package; adding a pip install command for the CloudFormation helper scripts resolves the issue."
+    },
+    {
+      "id": 4,
+      "type": "multiple-choice",
+      "question": "You work as an AWS developer who needs to deploy updates to an application stack in an existing environment. For this you need to work with SAM template files. You need to identify the relevant AWS SAM template files for your project. Which section of the file correctly helps identify an AWS CloudFormation template file as an AWS SAM template file?",
+      "options": [
+        "Metadata",
+        "Description",
+        "Conditions",
+        "Transform"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The Transform declaration (such as Transform: AWS::Serverless-2016-10-31) identifies a CloudFormation template as an AWS SAM template so CloudFormation processes SAM serverless resources."
+    },
+    {
+      "id": 5,
+      "type": "multiple-choice",
+      "question": "You are working as a team leader for a software development company using AWS Cloud for its development work. The organization has one CodeArtifact production domain. The domain contains several repositories for various development teams. You have configured the Maven packet manager to add packages to the repositories for the core development team. You also have various custom made in-house packages in the repository. You now need to find a way to make these packages available to other development teams. How should you do this?",
+      "options": [
+        "Configure the repository for the development team upstream to the other repositories.",
+        "Create a new production domain for each development team and install packages in new repositories.",
+        "Create external connections for all repositories and request packages from public repositories.",
+        "Create a new domain inside each development team repository containing the necessary packages."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Configuring the core development team's AWS CodeArtifact repository as an upstream repository makes all of its package versions automatically accessible to downstream repositories within the domain."
+    },
+    {
+      "id": 6,
+      "type": "multiple-choice",
+      "question": "You are the team leader for a team of developers using AWS for building a new chat application. You need a way to modify source files collaboratively while allowing for reviews and comments on code changes performed by various developers. The project features several developers working across different locations and time zones. How should you implement this solution?",
+      "options": [
+        "Upload all project source files to Amazon S3 and then use file versioning.",
+        "Create a CodeCommit repository, create a Lambda function that modifies source files in the repository directly, and store modified files in an Amazon S3 bucket.",
+        "Create a CodeCommit repository, run git pull, and create a Lambda function to save the files in Amazon EC2 volume stores.",
+        "Create a CodeCommit repository, run git clone from a development machine for the repository, run git add for staging updated files locally followed by git commit, git push, and then git pull."
+      ],
+      "correctAnswer": 3,
+      "explanation": "AWS CodeCommit provides managed Git repositories with pull requests, reviews, and commenting, allowing distributed developers to clone, stage, commit, push, and pull changes collaboratively."
+    },
+    {
+      "id": 7,
+      "type": "multiple-select",
+      "question": "You use Amazon Simple Notification Services (SNS) to reliably deliver messages from clients and subscribers, and keep those messages secure. Which of the following allows you to send messages from clients to subscribers using Amazon SNS? (Select TWO.)",
+      "options": [
+        "SMS",
+        "Amazon CloudWatch",
+        "Lambda",
+        "Amazon Cognito",
+        "An HTTPS load balancer"
+      ],
+      "correctAnswer": [
+        0,
+        2
+      ],
+      "explanation": "Amazon SNS supports delivering topic notifications to subscribers over several protocols including SMS, AWS Lambda, Amazon SQS, HTTP/S, and email."
+    },
+    {
+      "id": 8,
+      "type": "multiple-choice",
+      "question": "You want each senior software developer to receive an update when an approval action is performed on a pipeline action so that code review can be performed before revisions are permitted in subsequent stages of the pipeline. You also need to ensure comments can be added by the recipients of the pipeline updates. How should you engineer this solution?",
+      "options": [
+        "Add a review stage after each pipeline stage requiring testing and approval before the code progresses to subsequent stages.",
+        "Configure the approval action to send messages to AWS Lambda functions which store code files to Amazon S3 buckets.",
+        "Configure automatic approval for each CodePipeline stage and monitor stage using CloudWatch.",
+        "Configure the approval action to publish messages to an Amazon SNS topic and specify a URL for review."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Adding a Manual Approval action in AWS CodePipeline configured with an Amazon SNS topic and a review URL pauses the pipeline, notifies senior developers, and allows them to review and add comments before approving."
+    },
+    {
+      "id": 9,
+      "type": "multiple-choice",
+      "question": "You work for a data analytics firm as an AWS developer. You have created a Lambda function for complex mathematical processing. The Lambda function needs to import layers as well as access ingested data from Amazon S3 buckets. Which of these actions will you need to take to ensure low latency and optimum functioning of the Lambda function?",
+      "options": [
+        "Use AWS Glue to categorize and enrich data in S3 buckets.",
+        "Use Amazon EC2 instance store volumes for storing data used by the Lambda function.",
+        "Create a vault for data storage for the function using the S3 Glacier management console.",
+        "Configure the Lambda function for using more memory from the Lambda console."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Increasing the memory allocated to an AWS Lambda function (up to 10,240 MB) proportionally increases its allocated vCPU power and network capacity, reducing latency for compute-heavy tasks, layer imports, and S3 data access."
+    },
+    {
+      "id": 10,
+      "type": "multiple-choice",
+      "question": "You are running an AWS deployment that uses Amazon ECS for managing and running containers. The development team has notified you that there is an application update available for all containers in the deployment. You need to select a deployment strategy where old and new versions of the applications are isolated from each other so rollbacks can be done easily. Which deployment strategy should you select for this?",
+      "options": [
+        "Blue/green",
+        "In-place",
+        "Rolling",
+        "All-at-once"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A Blue/green deployment runs two identical, isolated environments (blue for the existing version and green for the new version), minimizing risk and enabling immediate traffic rollback if issues arise."
+    },
+    {
+      "id": 11,
+      "type": "multiple-choice",
+      "question": "You are an AWS developer working for a health informatics firm that has biometric processing systems on various user devices including Internet of Things (IoT) and mobile. You need an efficient way to make modifications to the biometrics software without inducing errors when you deploy the updated software into production. How should you engineer this solution?",
+      "options": [
+        "Use Parameter Store to store configuration data as encrypted Amazon Machine Image (AMI) IDs and then access the data using AWS Systems Manager (SSM) documents.",
+        "Use AWS AppConfig validators for change verification and use Amazon CloudWatch for error detection.",
+        "Write new AWS Lambda functions for each application and then update them using layers.",
+        "Create new container images for each application version and then allow the applications to be pulled, modified, and run independently from them."
+      ],
+      "correctAnswer": 1,
+      "explanation": "AWS AppConfig uses JSON Schema or Lambda validators to verify configuration changes prior to rollout and integrates with Amazon CloudWatch alarms to detect errors and automatically roll back deployments."
+    },
+    {
+      "id": 12,
+      "type": "multiple-choice",
+      "question": "You are working as a developer for the Nutex Corporation. A young developer prepared an AWS CodeDeploy script that automatically installs software on an Amazon Elastic Compute Cloud (EC2) instance, but it does not work. You need to provide advice to the developer on which log they should review to find the issue. Which log should you recommend?",
+      "options": [
+        "/etc/awslogs/awslogs.conf",
+        "/var/log/aws/codedeploy-agent/codedeploy-agent.log",
+        "/var/log/messages",
+        "MyApp/access.log"
+      ],
+      "correctAnswer": 1,
+      "explanation": "On Linux EC2 instances, the AWS CodeDeploy agent records deployment execution and lifecycle event logs in /var/log/aws/codedeploy-agent/codedeploy-agent.log."
+    },
+    {
+      "id": 13,
+      "type": "multiple-choice",
+      "question": "What AWS database is considered serverless and provides a NoSQL database with millisecond latency?",
+      "options": [
+        "Amazon RDS",
+        "Amazon Aurora",
+        "Amazon DynamoDB",
+        "Amazon Redshift"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Amazon DynamoDB is a fully managed, serverless NoSQL key-value and document database that delivers single-digit millisecond latency at any scale."
+    },
+    {
+      "id": 14,
+      "type": "multiple-choice",
+      "question": "Your company has an ecommerce website with over 100 running services. You have stored repositories for the site using Amazon Elastic Container Registry (ECR). Each service has one development set of repositories and one production set of repositories. You need a way to manage these services so that you can perform grouping of the repositories and perform cost-allocation. What development solution should you create for this?",
+      "options": [
+        "Track API calls made using CloudTrail.",
+        "Associate container image tags with repositories.",
+        "Create a new full-stack application that lists ECR repositories using AWS Amplify.",
+        "Use AWS Copilot for creating a code pipeline."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Associating tags with Amazon ECR repositories enables logical grouping across development and production environments, resource filtering, and AWS billing cost allocation."
+    },
+    {
+      "id": 15,
+      "type": "multiple-choice",
+      "question": "You are an AWS developer and you are working on an AWS deployment package. You are creating an AWS Lambda function and determining the handler string for your application named CyberVistaApp.\n\nView the following code:\n\nusing System.IO;\nnamespace CyberVista\n{            \n   public class HelloWorld\n   {\n      public Stream MyCyberVistaProg(Stream stream)\n      {\n         //Application deployment logic for your C# function\n      }\n   }\n}\n\nWhat is the fully qualified method name of the function handler?",
+      "options": [
+        "The code will not compile.",
+        "CyberVistaApp::CyberVista.HelloWorld",
+        "CyberVista.HelloWorld",
+        "CyberVistaApp::CyberVista.HelloWorld::MyCyberVistaProg"
+      ],
+      "correctAnswer": 3,
+      "explanation": "C# AWS Lambda function handlers follow the Assembly::Namespace.ClassName::MethodName format, which evaluates to CyberVistaApp::CyberVista.HelloWorld::MyCyberVistaProg."
+    },
+    {
+      "id": 16,
+      "type": "multiple-choice",
+      "question": "You are working with AWS Elastic Beanstalk and you plan on developing several types of Amazon Elastic Compute Cloud (EC2) environments that will be used for web application servers and back-end databases. Your application is only certified to use a Linux operating system. Which of the following instance types does NOT work with AWS Elastic Beanstalk?",
+      "options": [
+        "Reserved Instance",
+        "Capacity Reservation Instance",
+        "Spot instance",
+        "On-Demand Instance"
+      ],
+      "correctAnswer": 1,
+      "explanation": "AWS Elastic Beanstalk supports On-Demand Instances, Reserved Instances, and Spot Instances, whereas On-Demand Capacity Reservation instances are not supported."
+    },
+    {
+      "id": 17,
+      "type": "multiple-choice",
+      "question": "You are developing an AWS Lambda function for a new image processing application. You have multiple files and directories containing key libraries and other dependencies needed by the Lambda function. You need to deploy the Lambda function as a .zip file. How should you ensure the necessary dependencies and libraries needed by the function are made available to it?",
+      "options": [
+        "Create a new EC2 instance that runs the application code from the Lambda function.",
+        "Upload the necessary directories and files needed by the Lambda function as Amazon S3 objects and access them using an application running on Amazon EC2 instances.",
+        "Package the libraries and dependencies you need to use with your Lambda function using Layers.",
+        "Create an event source mapping for the Lambda function to a DynamoDB stream using an ARN."
+      ],
+      "correctAnswer": 2,
+      "explanation": "AWS Lambda Layers allow you to package shared libraries, custom runtimes, and dependencies in a .zip archive that Lambda extracts into the /opt directory of the function's execution environment."
+    },
+    {
+      "id": 18,
+      "type": "multiple-choice",
+      "question": "You are an AWS developer working for a cybersecurity firm developing APIs using AWS API Gateway. You need to maintain control on API security at each development phase. You also need to optimize API performance at each stage. How will you allow testers to be able to call an API at each distinct phase in the company’s API development workflow?",
+      "options": [
+        "Use Amazon Route 53 to create new domain names and create Lambda functions for handling requests to these domains.",
+        "Create a new Direct Connect link for each tester to the company’s AWS Cloud.",
+        "Deploy the API to different stages as different versions, and allow clients to call the API using a URL.",
+        "Use Elastic Load Balancing to split traffic across multiple EC2 instances that run the API code."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Deploying an API to distinct API Gateway stages (such as dev, beta, and prod) provides each version with a unique invoke URL and independent throttling, caching, and security controls."
+    },
+    {
+      "id": 19,
+      "type": "multiple-choice",
+      "question": "Your company uses Infrastructure as Code (IaC) templates for updates to its application stack. You need to update the AWS SAM templates with new properties shared across all your serverless functions, simple tables, and APIs. Which of these sections of the template file will you need to update for this?",
+      "options": [
+        "Description",
+        "Globals",
+        "Parameters",
+        "Metadata"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Globals section is unique to AWS SAM templates and defines common properties inherited by all AWS::Serverless::Function, AWS::Serverless::Api, and AWS::Serverless::SimpleTable resources."
+    },
+    {
+      "id": 20,
+      "type": "multiple-choice",
+      "question": "You are working for ABC Company as an AWS DevOps engineer. You are tasked with deploying 13 web and two database Amazon Elastic Compute Cloud (EC2) instances with different EC2 instance types. You need to allocate different storage sizes for each EC2 instance. At the same time, you need to implement load balancing for the 13 web servers and implement health monitoring once in production. What is the best AWS service you should use to meet this requirement?",
+      "options": [
+        "RedShift",
+        "CloudFormation",
+        "VPC Peering",
+        "Elastic Beanstalk"
+      ],
+      "correctAnswer": 3,
+      "explanation": "AWS Elastic Beanstalk automatically provisions and manages EC2 instances, storage volumes, Elastic Load Balancing, Auto Scaling, and built-in health monitoring for web applications."
+    },
+    {
+      "id": 21,
+      "type": "multiple-choice",
+      "question": "You are working as a developer for the Nutex Corporation. A young developer prepared an AWS CodeDeploy script that automatically installs software on a Linux operating system within the Amazon Elastic Compute Cloud (EC2) instance, but it does not work. You inspect appspec.yaml and see the following:\n\nversion: 0.0\nos: windows\nfiles:\n  - source: /\n    destination: /opt/reverse-proxy\nhooks:\n  BeforeInstall:\n    - location: scripts/install_dependencies.sh\n      timeout: 300\n      runas: root\n  AfterInstall:\n    - location: scripts/change_permissions.sh\n      timeout: 300\n      runas: root\n  ApplicationStart:\n    - location: scripts/start_server.sh\n      timeout: 300\n      runas: root\n  ApplicationStop:\n    - location: scripts/stop_server.sh\n      timeout: 300\n      runas: root\n\nWhat modification would you make to the YAML file?",
+      "options": [
+        "Rename appspec.yaml to appspec.json.",
+        "Correct the BeforeInstall section.",
+        "Change the permissions of the files located in the scripts subdirectory.",
+        "Correct the line that specifies the operating system."
+      ],
+      "correctAnswer": 3,
+      "explanation": "The target EC2 instance runs Linux and executes bash scripts, so the os field in appspec.yaml must be changed from os: windows to os: linux."
+    },
+    {
+      "id": 22,
+      "type": "multiple-choice",
+      "question": "You are a DevOps engineer. You need the ability to prepackage build processes and implement serverless tools such as Apache Maven and Gradle. You also need a solution to meet multiple build requests at the same time. Which of the following AWS services is a serverless build service in the cloud?",
+      "options": [
+        "CodeBuild",
+        "RedShift",
+        "Elastic Beanstalk",
+        "CloudFormation"
+      ],
+      "correctAnswer": 0,
+      "explanation": "AWS CodeBuild is a fully managed, serverless continuous integration service that compiles code using prepackaged build tools like Apache Maven and Gradle and scales automatically to handle concurrent builds."
+    },
+    {
+      "id": 23,
+      "type": "multiple-select",
+      "question": "You are the team leader for a software development team using various AWS services for its CI/CD workflow. You need to create a branching strategy for your development team that is currently authoring code using AWS Cloud9 and performing version control using AWS CodeCommit. Which of these will you need to consider for creating the strategy?",
+      "options": [
+        "The time of the day when a full build is done.",
+        "The code authoring tool used by the team.",
+        "The tool used as a code repository for the project.",
+        "The number of team members in the development team.",
+        "The number of commit operations done daily on an average."
+      ],
+      "correctAnswer": [
+        0,
+        4
+      ],
+      "explanation": "When designing a CI/CD branching strategy, key factors include the average number of daily commits by developers, the time of day full builds are executed, and the testing strategy."
+    },
+    {
+      "id": 24,
+      "type": "multiple-choice",
+      "question": "You are a developer engineer and you are working with a developer that is migrating into the AWS infrastructure. The on-premises system has several processes that has to be executed manually. The developer wants to use a serverless solution and needs an AWS resource that will can manage scripts, packages, specific app code while being stored in the Amazon Simple Storage Service (S3) environment. What AWS service can meet these requirements?",
+      "options": [
+        "AWS EC2",
+        "AWS IAM",
+        "AWS CloudWatch",
+        "AWS CodeDelpoy"
+      ],
+      "correctAnswer": 3,
+      "explanation": "AWS CodeDeploy is a serverless deployment service that automates deploying application revisions—including scripts, packages, and application code stored in Amazon S3—to EC2, Lambda, ECS, or on-premises instances."
+    },
+    {
+      "id": 25,
+      "type": "multiple-select",
+      "question": "You are using JSON payloads for testing AWS Lambda functions on your deployment. You observe errors in the Lambda function through monitoring. The errors include runtime errors and nonsensical results. You now need to perform remediation. Which of these would you look into for debugging the Lambda function? (Select TWO.)",
+      "options": [
+        "Embedded user input",
+        "The code deployment configuration",
+        "The CodeCommit configuration",
+        "Event payload values",
+        "Lambda function alias"
+      ],
+      "correctAnswer": [
+        0,
+        3
+      ],
+      "explanation": "Unsanitized embedded user input can cause malformed JSON payloads, and unvalidated event payload values or missing attributes can cause runtime errors or nonsensical calculations in Lambda functions."
+    },
+    {
+      "id": 26,
+      "type": "multiple-choice",
+      "question": "You are an AWS developer and you have been tasked with developing a large number of web applications. You are instructed to use AWS Elastic Beanstalk CLI interface to develop these web servers in a specific AWS region while using a specific AWS profile. What eb create options should you use to meet this requirement?",
+      "options": [
+        "-es and -it",
+        "-db.i and -db",
+        "-c and -db",
+        "-r and -ip"
+      ],
+      "correctAnswer": 3,
+      "explanation": "In the Elastic Beanstalk CLI, the -r flag specifies the AWS region and the -ip flag specifies the IAM instance profile associated with the deployment."
+    },
+    {
+      "id": 27,
+      "type": "multiple-select",
+      "question": "You are working as a developer for the Nutex Corporation. A young developer prepared the CloudFormation script that creates an Amazon Elastic Compute Cloud (EC2) instance and automatically installs software from GitHub. The tester reported that the CloudFormation script does not work as expected. You look at the CloudFormation.yaml file and find the following code:\n\nUserData: !Base64\n        'Fn::Sub': |\n          #!/bin/bash\n          apt-get update\n          echo \"Install package manager for Python packages\"\n          apt-get install python-pip -y\n          echo \"Install AWS CF helper scripts\"\n          pip install https://s3.amazonaws.com/cloudformation-examples/aws-cfn-bootstrap-latest.tar.gz\n          apt-get update install -y mc\n          curl https://get.docker.com -o /tmp/docker-installer.sh\n          chmod +x /tmp/docker-installer.sh\n          sudo /tmp/docker-installer.sh\n          sudo systemctl enable --now docker\n          sudo curl -L \"https://github.com/docker/compose/releases/download/1.27.0/docker-compose-$(uname -s)-$(uname -m)\" -o /usr/local/bin/docker-compose\n          #cfn-init --region ${AWS::Region} --stack ${AWS::StackId} --resource PublicServer\n          echo \"All done send success signal\"\n          #cfn-signal --region ${AWS::Region} --stack ${AWS::StackId} --resource PublicServer --exit-code $?\n\nWhat modifications would you make to fix the CloudFormation.yaml file? (Choose all that apply.)",
+      "options": [
+        "Correct the cfn-signal line.",
+        "Increase Monitoring time in Rollback configuration.",
+        "Change the extension from .json to yml.",
+        "Add a statement to install CloudFormation helper scripts.",
+        "Correct the cfn-init line.",
+        "Rename CloudFormation.yaml file to appspec.yml."
+      ],
+      "correctAnswer": [
+        0,
+        4
+      ],
+      "explanation": "Both the cfn-init and cfn-signal commands at the end of the UserData script are commented out with # symbols; uncommenting both lines allows metadata initialization and stack signaling to execute."
+    },
+    {
+      "id": 28,
+      "type": "multiple-choice",
+      "question": "You are working as an AWS developer for a software development firm creating web-based applications that comprise APIs using AWS Cloud. You need a way for separate clients to test an API in production and a different set of clients to test its beta version. How should you do this?",
+      "options": [
+        "Have clients call the API using the API ID and stage name.",
+        "Use APIs to invoke a Lambda function in debug mode.",
+        "Allow tracking of API calls made on the AWS system using CloudTrail.",
+        "Generate responses directly from API gateway using mock integrations."
+      ],
+      "correctAnswer": 0,
+      "explanation": "In API Gateway, each deployment stage (such as beta or prod) is identified by its API ID and stage name in the endpoint URL, enabling separate client groups to call different API versions independently."
+    },
+    {
+      "id": 29,
+      "type": "multiple-choice",
+      "question": "Your team creates code for a banking firm using serverless applications on AWS. You have created new Lambda function code for the user authorization system. Before you deploy this code into production you need to test the code. What would be the recommended approach for this?",
+      "options": [
+        "Create a new alias for the Lambda function and run the update-alias command.",
+        "Configure CloudWatch for monitoring the system and then deploy the Lambda function into production.",
+        "Deploy the new version of the function and use alias routing to route traffic to the new version.",
+        "Start a local Lambda endpoint using the am local start-lambda and run integration tests on it."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Running sam local start-lambda emulates the AWS Lambda invoke endpoint locally so you can run automated integration tests against your function code before deploying it to production."
+    },
+    {
+      "id": 30,
+      "type": "multiple-choice",
+      "question": "You are working as a developer for the Nutex Corporation. You want to distribute custom software to your customers by simply clicking a link. You also want to standardize this process for implementing multiple installs. What AWS resource would you use to implement this request?",
+      "options": [
+        "AWS CodePipeline",
+        "AWS CloudFormation",
+        "AWS CodeDeploy",
+        "Create a custom AMI"
+      ],
+      "correctAnswer": 1,
+      "explanation": "AWS CloudFormation lets you standardize infrastructure and software provisioning in reusable templates that customers can deploy into their AWS accounts with a single quick-create link."
+    },
+    {
+      "id": 31,
+      "type": "multiple-choice",
+      "question": "You have an image processing application on AWS where a Lambda function is invoked each time a user uploads an image to an Amazon S3 bucket. With new developments in imaging algorithms, this Lambda function needs to be updated regularly. How should you ensure that the correct version of the Lambda function is invoked each time an Amazon S3 event occurs?",
+      "options": [
+        "Update the mapping each time there is a change in the Lambda function version.",
+        "Specify a Lambda alias in the mapping configuration for the S3 event source.",
+        "Pack the dependencies you need for the new versions of the Lambda function using layers.",
+        "Invoke the Lambda function in debug mode and attach a debugger to it."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Configuring the S3 event source and resource-based permissions to reference a Lambda alias ARN lets you point the alias to newly published function versions without updating the S3 trigger mapping each time."
+    },
+    {
+      "id": 32,
+      "type": "multiple-choice",
+      "question": "You work for a web services company as an AWS developer. The company needs to implement a fast and scalable service for managing and running its containers using serverless architectures. For this, you need an Internet-facing load balancer to be configured automatically and a security group made for it as well. What would be the most efficient way to build this solution?",
+      "options": [
+        "Use CloudFront for caching data nearest to Internet users with an Amazon S3 as an origin server for containers.",
+        "Create an AWS Lambda function to create security groups based on traffic on the load balancer.",
+        "Use AWS CDK to create an AWS Fargate service that runs on an Amazon ECS cluster.",
+        "Configure a virtual private network (VPN) to allow users to access containers on the AWS cloud over the Internet."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Using AWS CDK patterns (such as ApplicationLoadBalancedFargateService) to define an AWS Fargate service on Amazon ECS automatically provisions the cluster, internet-facing Application Load Balancer, and required security groups."
+    },
+    {
+      "id": 33,
+      "type": "multiple-choice",
+      "question": "You are developing a group of Amazon Elastic Compute Cloud (EC2) instances using AWS Elastic Beanstalk. You are focused on using an array of persistence storage options. Which persistence storage option uses an NFS file system that works with both on-premises resources and AWS cloud resources?",
+      "options": [
+        "Amazon local storage",
+        "Amazon Elastic Block Store",
+        "Amazon Elastic File System",
+        "Amazon S3"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Amazon Elastic File System (EFS) provides a managed Network File System (NFS) that can be mounted concurrently by both AWS EC2 instances and on-premises servers."
+    },
+    {
+      "id": 34,
+      "type": "multiple-choice",
+      "question": "You are working as a developer for the Nutex Corporation. You are using the following pipeline: The CTO asked that every change within production be approved by them before going into production. What modification would you make to the pipeline?",
+      "options": [
+        "Clone the pipeline.",
+        "Add a Stage to the pipeline.",
+        "Disable transition.",
+        "Modify GitHub workflow so that every Pull Request must be approved."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Adding a stage with a Manual Approval action (paired with SNS notifications and appropriate IAM permissions) pauses the CodePipeline workflow so the CTO can approve changes prior to production deployment."
+    },
+    {
+      "id": 35,
+      "type": "multiple-choice",
+      "question": "You are a developer using AWS Elastic Beanstalk (EB) to create several Amazon Elastic Compute Cloud (EC2) instances. You have spent the past two days designing the development of 20 web applications and 15 back-end databases. Each instance will use a combination of Windows and Linux operating systems. The development processing has been running for two hours and you need to check the status. Which EB CLI command should you use to check the status of your process?",
+      "options": [
+        "eb deploy",
+        "eb scale",
+        "eb abort",
+        "eb logs"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The eb logs command retrieves environment, instance, and health logs from EC2 instances or CloudWatch Logs so you can inspect deployment progress and troubleshoot issues."
+    },
+    {
+      "id": 36,
+      "type": "multiple-choice",
+      "question": "You are working as a developer for the Nutex Corporation. A young developer prepared an AWS CodeDeploy script on a Unix operating system that automatically installs software on an Amazon Elastic Compute Cloud (EC2) instance, but it does not work. You inspect appspec.yaml and see the following code:\n\nversion: 0.0\nos: windows\nfiles:\n  - source: /\n    destination: /opt/reverse-proxy\nhooks:\n  BeforeInstall:\n    - location: scripts/install_dependencies.sh\n      timeout: 300\n      runas: root\n  AfterInstall:\n    - location: scripts/change_permissions.sh\n      timeout: 300\n      runas: root\n  ApplicationStart:\n    - location: scripts/start_server.sh\n      timeout: 300\n      runas: root\n  ApplicationStop:\n    - location: scripts/stop_server.sh\n      timeout: 300\n      runas: root\n\nWhat code modification would you make to fix the problem?",
+      "options": [
+        "Change the runas user to a domain user.",
+        "Change the timeout parameter to 200.",
+        "Change the permissions of the files located in the scripts subdirectory.",
+        "Correct the line that specifies the operating system.",
+        "Rename appspec.yaml to appspec.json."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Because the target host is a Unix/Linux EC2 instance running shell scripts, the operating system field in appspec.yaml must be updated from os: windows to os: linux."
+    },
+    {
+      "id": 37,
+      "type": "multiple-choice",
+      "question": "You are an AWS developer and work with AWS Elastic Beanstalk (EB). You are creating several development environments using the EB CLI. You are planning on using a custom SQL Server database in the deployment process. What EB CLI command should you use to meet this requirement?",
+      "options": [
+        "-db",
+        "-cfg config-name",
+        "-db.engine oracle",
+        "-cname subdomain-name"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Passing the -db option to eb create instructs AWS Elastic Beanstalk to create and attach an Amazon RDS database instance during environment creation."
+    },
+    {
+      "id": 38,
+      "type": "multiple-choice",
+      "question": "You are working as a developer for the Nutex Corporation. You created a CodeDeploy process that connects and deploys a process to your Amazon Elastic Compute Cloud (EC2) instance. Due to legal requirements, the CTO asked immediately that you switch deployments to virtual machines located in Microsoft Azure. What should you do to meet this technical requirement?",
+      "options": [
+        "Launch AWS integration resources with Azure DevOps.",
+        "Install the AWS CodeDeploy agent on the target VM.",
+        "It is not possible to mix AWS and Azure resources.",
+        "It is better to mitigate the legal issues."
+      ],
+      "correctAnswer": 1,
+      "explanation": "AWS CodeDeploy supports deploying applications to external and multi-cloud virtual machines (such as Microsoft Azure VMs) by installing and registering the AWS CodeDeploy agent on the target server."
+    }
+  ]
+}
