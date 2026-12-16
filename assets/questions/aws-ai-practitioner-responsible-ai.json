@@ -1,0 +1,222 @@
+{
+  "category": "AWS AI Practitioner guidelines for responsible ai",
+  "questions": [
+    {
+      "id": 1,
+      "type": "multiple-select",
+      "question": "A company wants to minimize the environmental impact of its large language model. Which practices are the MOST important? (Select TWO.)",
+      "options": [
+        "Using larger datasets for fine-tuning",
+        "Using the right deployment strategy",
+        "Prioritizing multilingual support",
+        "Choosing efficient models",
+        "Utilizing compute-intensive models"
+      ],
+      "correctAnswer": [
+        1,
+        3
+      ],
+      "explanation": "Deploying models efficiently (such as right-sized instances, auto-scaling, serverless inference, or specialized AWS AI chips like AWS Inferentia and Trainium) and choosing smaller, purpose-built, or distilled models that meet accuracy requirements directly reduce compute power and energy consumption. Larger datasets, multilingual support, and compute-intensive models all increase energy usage."
+    },
+    {
+      "id": 2,
+      "type": "multiple-select",
+      "question": "You are developing a machine learning model to classify whether emails are spam or not. Which of the following metrics should you use to measure performance? (Select THREE.)",
+      "options": [
+        "Precision",
+        "SHAP Value",
+        "F1 Score",
+        "Feature Importance",
+        "Training Time",
+        "Recall"
+      ],
+      "correctAnswer": [
+        0,
+        2,
+        5
+      ],
+      "explanation": "Precision, Recall, and F1 Score are standard classification performance metrics that evaluate how accurately a model identifies spam while avoiding false positives. SHAP values and feature importance are model explainability techniques, while training time measures operational efficiency rather than predictive performance."
+    },
+    {
+      "id": 3,
+      "type": "multiple-choice",
+      "question": "A company wants to use a transparent machine learning model to predict customer behavior with high accuracy. Which of the following is a disadvantage of highly transparent models?",
+      "options": [
+        "Difficulty in understanding inputs and outputs",
+        "Difficulty in debugging",
+        "High computational cost",
+        "Limited capacity for complex patterns"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Highly transparent (interpretable) models—such as linear regression or shallow decision trees—are structurally simple, which limits their ability to capture intricate, non-linear relationships in complex data (the accuracy vs. interpretability trade-off). They are easier to understand and debug and typically have lower computational costs."
+    },
+    {
+      "id": 4,
+      "type": "multiple-choice",
+      "question": "You are starting a machine learning project on AWS, and you need to balance the need for transparency with ensuring the safety and performance of your model. What is a common tradeoff between model safety and transparency?",
+      "options": [
+        "More transparent models always have higher safety.",
+        "The more transparent a model, the less safe it is.",
+        "Simpler models are always safer and perform better.",
+        "More complex models are often less transparent."
+      ],
+      "correctAnswer": 3,
+      "explanation": "As machine learning models grow more complex (such as deep neural networks or large foundation models) to achieve higher predictive performance, their internal decision-making becomes harder to inspect and explain, creating a trade-off between model capability/complexity and transparency."
+    },
+    {
+      "id": 5,
+      "type": "multiple-choice",
+      "question": "You are developing a machine learning model for an AI-powered recommendation system for an online shopping platform and need to ensure that the system's decisions are transparent and understandable to the users. Which of the following is a key principle of human-centered design for explainable AI?",
+      "options": [
+        "Tailoring explanations for the target audience",
+        "Using the most technical explanation method available",
+        "Prioritizing model performance over explanation usability",
+        "Ensuring only human testing for ML models"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Human-centered design for explainable AI emphasizes tailoring explanations to the specific audience's background and needs—providing simple, intuitive reasons to end users while offering detailed technical attributions to engineers and auditors."
+    },
+    {
+      "id": 6,
+      "type": "multiple-choice",
+      "question": "A model consistently underperforms for users from a specific geographic region. Which responsible AI feature is most directly compromised?",
+      "options": [
+        "Veracity",
+        "Fairness",
+        "Safety",
+        "Robustness"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Fairness ensures that AI systems treat all demographic and geographic groups equitably without systematic bias or disparate performance. Veracity relates to factual truthfulness, safety focuses on preventing harm, and robustness concerns resilience to noise or adversarial inputs."
+    },
+    {
+      "id": 7,
+      "type": "multiple-choice",
+      "question": "A company using AWS for its AI and machine learning projects is considering integrating Amazon SageMaker Model Cards. What is the primary purpose of Amazon SageMaker Model Cards?",
+      "options": [
+        "To deploy machine learning models",
+        "To document intended use and potential biases",
+        "To train machine learning models",
+        "To monitor model performance in real time"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Amazon SageMaker Model Cards centralize and standardize model documentation across the ML lifecycle, capturing intended uses, risk ratings, training details, evaluation metrics, and potential biases for governance and transparency."
+    },
+    {
+      "id": 8,
+      "type": "multiple-choice",
+      "question": "Which of the following factors can affect the transparency and inspectability of a machine learning model's internal workings?",
+      "options": [
+        "Training data size",
+        "Hardware specifications",
+        "Model complexity",
+        "Model licensing"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Model licensing agreements can restrict access to the model's source code, architecture, or parameters—proprietary licenses may only allow black-box usage without inspecting internals, whereas open-source licenses allow full access and promote transparency. Training data size, hardware specifications, and model complexity do not directly prevent access to the internal workings of an open-source model."
+    },
+    {
+      "id": 9,
+      "type": "multiple-choice",
+      "question": "A company uses a custom machine learning model for processing insurance claims. Due to the complexity of some claims, the model occasionally produces low-confidence predictions. The company needs a way to route these predictions to human reviewers for validation and correction before final processing. Which AWS service is BEST suited for this purpose?",
+      "options": [
+        "Amazon SageMaker Model Monitor",
+        "Amazon SageMaker Clarify",
+        "Amazon Augmented AI (Amazon A2I)",
+        "Amazon Data Wrangler"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Amazon Augmented AI (Amazon A2I) provides human-in-the-loop review workflows that automatically route low-confidence ML predictions to human reviewers for validation and correction. SageMaker Model Monitor tracks production drift, SageMaker Clarify detects bias and explains models, and Data Wrangler prepares training data."
+    },
+    {
+      "id": 10,
+      "type": "multiple-choice",
+      "question": "You need to ensure your ML model performs as per industry norms and AI ethical standards. Which of the following terms describes a phenomenon where the model fails to capture the patterns in the data?",
+      "options": [
+        "Convergence",
+        "Overfitting",
+        "Regression",
+        "Underfitting"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Underfitting occurs when a model is too simple or insufficiently trained to capture the underlying patterns in the data, leading to poor performance on both training and unseen data. Overfitting is memorizing noise in training data, convergence is reaching stable training loss, and regression is a continuous prediction task."
+    },
+    {
+      "id": 11,
+      "type": "multiple-choice",
+      "question": "Which type of model offers the easiest understanding of the relationship between inputs and outputs due to its readily interpretable internal workings?",
+      "options": [
+        "Deep neural network",
+        "Gray-box",
+        "Black-box",
+        "White-box"
+      ],
+      "correctAnswer": 3,
+      "explanation": "White-box models (such as linear regression or shallow decision trees) have transparent, easily interpretable internal logic that allows humans to directly trace how input features map to outputs, unlike opaque black-box models, gray-box models, or deep neural networks."
+    },
+    {
+      "id": 12,
+      "type": "multiple-choice",
+      "question": "A model is trained on data that does not represent the diversity of the real world. Which dataset characteristic is most directly compromised?",
+      "options": [
+        "Data size",
+        "Accuracy",
+        "Inclusivity",
+        "Data governance"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Inclusivity in datasets reflects how well training data represents the full diversity of real-world populations, demographics, and scenarios. A lack of diversity directly compromises inclusivity and increases the risk of biased model behavior."
+    },
+    {
+      "id": 13,
+      "type": "multiple-select",
+      "question": "You are designing an AI system for loan approval that needs to explain its decisions to applicants and financial officers effectively. Which of the following do you need to include for a human-centered design for explainable AI? (Select THREE.)",
+      "options": [
+        "Transparency",
+        "Technical jargon",
+        "Contextual relevance",
+        "Obfuscating uncertainty",
+        "Cognitive load management",
+        "Learning rate values"
+      ],
+      "correctAnswer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Human-centered explainable AI relies on transparency, contextual relevance (tailoring explanations to applicants versus financial officers), and cognitive load management (presenting clear, digestible information). Technical jargon, obfuscating uncertainty, and internal hyperparameters like learning rate values hinder user comprehension and trust."
+    },
+    {
+      "id": 14,
+      "type": "multiple-select",
+      "question": "Which of the following items should be considered to detect and monitor bias, trustworthiness, and truthfulness in foundation models? (Select THREE.)",
+      "options": [
+        "Amazon Data Wrangler",
+        "Amazon Athena",
+        "Label quality analysis",
+        "Amazon SageMaker Clarify",
+        "Clustering",
+        "Human audits"
+      ],
+      "correctAnswer": [
+        2,
+        3,
+        5
+      ],
+      "explanation": "Label quality analysis, Amazon SageMaker Clarify (for bias detection, explainability, and foundation model evaluation), and human audits help evaluate and monitor bias, trustworthiness, and factual truthfulness in foundation models. Data Wrangler prepares tabular data, Athena runs SQL queries, and clustering is an unsupervised grouping technique."
+    },
+    {
+      "id": 15,
+      "type": "multiple-choice",
+      "question": "Which AWS service is designed to implement responsible AI policies for generative AI applications built on foundation models?",
+      "options": [
+        "Amazon Bedrock Guardrails",
+        "Amazon GuardDuty",
+        "AWS Security Hub",
+        "AWS Organizations"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Amazon Bedrock Guardrails enforces responsible AI policies on generative AI applications by filtering harmful content, blocking denied topics, redacting PII, and performing contextual grounding checks to reduce hallucinations. GuardDuty, Security Hub, and AWS Organizations manage cloud security alerts and multi-account governance rather than AI model guardrails."
+    }
+  ]
+}

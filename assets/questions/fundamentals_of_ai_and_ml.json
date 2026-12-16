@@ -1,0 +1,310 @@
+{
+  "category": "fundamentals of ai and ml",
+  "questions": [
+    {
+      "id": 1,
+      "type": "multiple-choice",
+      "question": "A company is developing several machine learning models that rely on standardized input data derived from various sources. They need a centralized, managed service to define, store, and retrieve these standardized inputs, ensuring consistent data usage across all models and avoiding redundant processing. Which AWS service is MOST suitable for this purpose?",
+      "options": [
+        "Amazon SageMaker Autopilot",
+        "Amazon SageMaker Pipelines",
+        "Amazon SageMaker Feature Store",
+        "Amazon SageMaker Studio"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Amazon SageMaker Feature Store is a centralized, purpose-built repository to store, update, retrieve, and share standardized ML features across multiple teams and models, preventing duplicate feature engineering work and ensuring consistency between training and real-time inference. SageMaker Autopilot is an AutoML service, SageMaker Pipelines orchestrates end-to-end ML workflows, and SageMaker Studio is an integrated development environment."
+    },
+    {
+      "id": 2,
+      "type": "multiple-choice",
+      "question": "Which type of machine learning involves an agent learning to make decisions in an environment to maximize a reward?",
+      "options": [
+        "Reinforcement learning",
+        "Unsupervised learning",
+        "Supervised learning",
+        "Semi-Supervised learning"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Reinforcement learning (RL) trains an agent to interact with an environment by taking actions and receiving feedback as rewards or penalties, learning an optimal policy over time to maximize cumulative reward. Unsupervised learning finds patterns in unlabeled data, supervised learning uses labeled input-output pairs, and semi-supervised learning combines small labeled datasets with large unlabeled datasets."
+    },
+    {
+      "id": 3,
+      "type": "multiple-choice",
+      "question": "A model is being developed to detect fraudulent credit card transactions. The dataset contains significantly more legitimate transactions than fraudulent ones. Which metric is MOST important to consider to avoid misleadingly high performance scores?",
+      "options": [
+        "Precision",
+        "Learning rate",
+        "AUC",
+        "Accuracy"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Area under the receiver operating characteristic (ROC) curve (AUC) measures a classifier's ability to distinguish between fraudulent and legitimate classes across different classification thresholds, evaluating the trade-off between true positive rate and false positive rate even on imbalanced datasets. Accuracy is misleading because predicting only the majority class yields a high score, learning rate is a training hyperparameter rather than an evaluation metric, and precision alone ignores how many actual fraudulent transactions were missed."
+    },
+    {
+      "id": 4,
+      "type": "multiple-choice",
+      "question": "A data scientist uses a random forest algorithm to learn patterns from a prepared dataset of customer purchase behaviors. This activity occurs during which ML pipeline stage?",
+      "options": [
+        "Evaluation",
+        "Model Training",
+        "Deployment",
+        "Hyperparameter Tuning"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Model Training is the ML pipeline stage where an algorithm is fed prepared training data so it can learn underlying patterns and model parameters. Evaluation tests performance on unseen data afterward, Deployment serves the model in production, and Hyperparameter Tuning adjusts external algorithm settings across multiple runs."
+    },
+    {
+      "id": 5,
+      "type": "multiple-choice",
+      "question": "A social media marketing team wants to automatically analyze customer feedback from online reviews to understand overall customer sentiment towards their products. Which AWS AI service is BEST suited for this task?",
+      "options": [
+        "Amazon Lex",
+        "Amazon Polly",
+        "Amazon Translate",
+        "Amazon Comprehend"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Amazon Comprehend is a managed natural language processing (NLP) service that analyzes unstructured text such as online reviews to detect customer sentiment (positive, negative, neutral, or mixed), entities, and key phrases. Amazon Lex builds conversational chatbots, Amazon Polly converts text to speech, and Amazon Translate translates text across languages."
+    },
+    {
+      "id": 6,
+      "type": "multiple-choice",
+      "question": "A financial institution generates a monthly report summarizing key performance indicators (KPIs) based on the previous month's data. Which type of inferencing is most appropriate for generating these reports?",
+      "options": [
+        "Batch Inferencing",
+        "Edge Inferencing",
+        "Stream Inferencing",
+        "Real-time Inferencing"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Batch inferencing (such as Amazon SageMaker Batch Transform) processes large volumes of accumulated data asynchronously on a periodic schedule, making it ideal for monthly KPI reports where low-latency responses are unnecessary. Edge inferencing runs locally on devices, stream inferencing processes continuous real-time data streams, and real-time inferencing handles immediate millisecond-latency predictions."
+    },
+    {
+      "id": 7,
+      "type": "multiple-choice",
+      "question": "A highly regulated financial institution needs to deploy a large language model (LLM) to analyze sensitive financial documents and requires strict control over all aspects of the deployment infrastructure for compliance purposes. Which deployment method is MOST suitable?",
+      "options": [
+        "Serverless Deployment",
+        "Batch Inference",
+        "Managed API Service",
+        "Self-Hosted API"
+      ],
+      "correctAnswer": 3,
+      "explanation": "A Self-Hosted API (such as deploying an LLM on dedicated Amazon EC2 instances or self-managed clusters inside an isolated VPC) provides complete, granular control over compute infrastructure, networking, operating system, encryption keys, and compliance configurations. Serverless deployments and managed API services abstract away underlying host infrastructure."
+    },
+    {
+      "id": 8,
+      "type": "multiple-choice",
+      "question": "You are an ML engineer looking to use ML models for your company’s future AI systems. What is a key advantage of using pretrained models?",
+      "options": [
+        "They require no further tuning or adaptation.",
+        "They always guarantee perfect accuracy.",
+        "They can significantly reduce training time.",
+        "They are always smaller in size than custom-trained models."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Pretrained models have already learned general patterns and representations from large datasets, allowing teams to reuse those weights via transfer learning or fine-tuning instead of training from scratch, significantly reducing training time and compute costs. They may still require adaptation, never guarantee perfect accuracy, and are often larger than small custom models."
+    },
+    {
+      "id": 9,
+      "type": "multiple-choice",
+      "question": "A company needs to automatically convert a large library of recorded customer service calls into searchable text. Which AWS AI service is BEST suited for this task?",
+      "options": [
+        "Amazon Comprehend",
+        "Amazon Transcribe",
+        "Amazon Translate",
+        "Amazon Polly"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Amazon Transcribe is an automatic speech recognition (ASR) service that converts spoken audio recordings into accurate, searchable text transcripts. Amazon Comprehend analyzes text, Amazon Translate translates written text, and Amazon Polly converts text into spoken audio."
+    },
+    {
+      "id": 10,
+      "type": "multiple-choice",
+      "question": "A manufacturing company wants to automate the quality control process on its production line, where thousands of products are produced every hour. How can AI/ML provide the most value?",
+      "options": [
+        "Assisting human workers by providing them with detailed reports on production efficiency",
+        "Automating the inspection of products using computer vision",
+        "Improving the accuracy of financial forecasting by analyzing historical sales data",
+        "Scaling the company's customer support by implementing AI-powered chatbots"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Computer vision (such as Amazon Rekognition Custom Labels or AWS Panorama) analyzes high-speed camera feeds in real time to detect visual defects across thousands of products per hour with speed and consistency, directly automating production-line quality control."
+    },
+    {
+      "id": 11,
+      "type": "multiple-choice",
+      "question": "After deploying a machine learning solution to a production environment, which practice is MOST important for ensuring its effectiveness in evolving data patterns?",
+      "options": [
+        "Experimentation",
+        "Repeatable Processes",
+        "Infrastructure Scaling",
+        "Performance Tracking"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Performance Tracking (continuous monitoring, such as with Amazon SageMaker Model Monitor) tracks live predictions, data drift, and concept drift over time, alerting teams when evolving real-world data patterns degrade model accuracy so retraining can be initiated."
+    },
+    {
+      "id": 12,
+      "type": "multiple-choice",
+      "question": "A company has invested in an ML-driven marketing campaign. Which metric is MOST directly used to assess the feasibility of this investment?",
+      "options": [
+        "RTO",
+        "CPC",
+        "MTTR",
+        "ROI"
+      ],
+      "correctAnswer": 3,
+      "explanation": "ROI (Return on Investment) directly measures financial profitability and feasibility by comparing the net financial return generated by the ML-driven campaign against its total costs. RTO and MTTR are IT disaster recovery/reliability metrics, and CPC only measures ad click cost."
+    },
+    {
+      "id": 13,
+      "type": "multiple-choice",
+      "question": "A data scientist needs to quickly explore, clean, and transform information stored in Amazon S3 before training a machine learning model. Which AWS service is MOST suitable for this task?",
+      "options": [
+        "Amazon SageMaker Training",
+        "Amazon SageMaker Model Monitor",
+        "Amazon SageMaker Data Wrangler",
+        "Amazon SageMaker Feature Store"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Amazon SageMaker Data Wrangler is a visual data preparation tool in SageMaker Studio that enables data scientists to import data from Amazon S3, perform exploratory analysis, clean anomalies, and apply built-in transformations before training. SageMaker Training trains models, Model Monitor detects post-deployment drift, and Feature Store stores shared features."
+    },
+    {
+      "id": 14,
+      "type": "multiple-choice",
+      "question": "A company has deployed a machine learning model to predict customer churn. They want to find any data drift over time. Which AWS service is MOST suitable for this task?",
+      "options": [
+        "Amazon SageMaker Model Monitor",
+        "Amazon SageMaker Neo",
+        "Amazon SageMaker Debugger",
+        "Amazon SageMaker Ground Truth"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Amazon SageMaker Model Monitor continuously monitors deployed models in production and automatically detects data drift (changes in live input feature distributions compared to training baselines) and model quality degradation. SageMaker Neo optimizes models for edge/cloud hardware, Debugger inspects training runs, and Ground Truth handles data labeling."
+    },
+    {
+      "id": 15,
+      "type": "multiple-choice",
+      "question": "Which of the following describes a set of rules or instructions a computer follows to solve a problem?",
+      "options": [
+        "Model",
+        "Training",
+        "Algorithm",
+        "Inferencing"
+      ],
+      "correctAnswer": 2,
+      "explanation": "An algorithm is a step-by-step set of rules, mathematical procedures, or instructions that a computer executes to process data and solve a problem. A model is the trained artifact containing learned parameters, training is the process of fitting an algorithm to data, and inferencing is generating predictions from a trained model."
+    },
+    {
+      "id": 16,
+      "type": "multiple-select",
+      "question": "You are working for a company exploring the use of AWS AI services. Which of the following are NOT good use cases for implementing AI/ML solutions? (Select THREE.)",
+      "options": [
+        "Creating a system that can perfectly predict individual human behavior in all situations",
+        "Building a system that can analyze customer sentiment from social media posts and product reviews",
+        "Developing a model to predict the probability of equipment failure in a manufacturing plant based on sensor data",
+        "Automating the process of manually entering data from handwritten forms into a database",
+        "Determining the exact future price of a specific stock with 100% certainty",
+        "Implementing a system that guarantees complete and absolute protection against all cyberattacks"
+      ],
+      "correctAnswer": [
+        0,
+        4,
+        5
+      ],
+      "explanation": "AI/ML models provide probabilistic estimates rather than 100% deterministic guarantees, making them unsuitable for perfectly predicting individual human behavior in all situations, predicting exact future stock prices with 100% certainty, or guaranteeing complete protection against all cyberattacks. Sentiment analysis, predictive maintenance, and handwriting extraction are well-suited AI/ML use cases."
+    },
+    {
+      "id": 17,
+      "type": "multiple-choice",
+      "question": "A data scientist is exploring different approaches to building intelligent systems that can learn from data. Which of the following statements accurately reflects the relationship between different AI and ML concepts?",
+      "options": [
+        "Deep learning can be used to perform tasks within both supervised and unsupervised learning.",
+        "Neural networks are only used in deep learning.",
+        "All machine learning algorithms are also considered deep learning algorithms.",
+        "Artificial intelligence is a specific type of machine learning algorithm."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Deep learning is a subset of machine learning using multi-layered neural networks that can solve both supervised learning tasks (such as image classification) and unsupervised learning tasks (such as autoencoders and representation learning). Shallow neural networks exist outside deep learning, many ML algorithms are not deep learning, and ML is a subset of AI rather than the reverse."
+    },
+    {
+      "id": 18,
+      "type": "multiple-choice",
+      "question": "Which MLOps principle emphasizes the importance of automating the ML workflow to ensure consistent and reproducible results across different environments and iterations?",
+      "options": [
+        "Experimentation",
+        "Repeatable Processes",
+        "Managing Technical Debt",
+        "Scalable Systems"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Repeatable Processes in MLOps focus on automating and standardizing the end-to-end ML workflow (using tools such as Amazon SageMaker Pipelines and CI/CD) to ensure consistent, reliable, and reproducible results across environments and iterations."
+    },
+    {
+      "id": 19,
+      "type": "multiple-choice",
+      "question": "A data science team has a limited budget and needs to quickly deploy a model for a task involving object recognition in images. Which approach would be the most cost effective and time efficient?",
+      "options": [
+        "Using an open-source pretrained model",
+        "Training a custom model on a large, proprietary dataset",
+        "Developing a rule-based expert system",
+        "Outsourcing the model development to a specialized AI company"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Using an open-source pretrained model (for example via Amazon SageMaker JumpStart) leverages existing weights already trained on massive image datasets, enabling rapid deployment or lightweight transfer learning with minimal compute cost and development time."
+    },
+    {
+      "id": 20,
+      "type": "multiple-choice",
+      "question": "Which of the following is a subset of machine learning that utilizes multi-layered neural networks?",
+      "options": [
+        "Deep Learning",
+        "Supervised Learning",
+        "Unsupervised Learning",
+        "Reinforcement Learning"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Deep Learning is a specialized subset of machine learning that uses artificial neural networks with multiple hidden layers to automatically learn complex hierarchical patterns from data. Supervised, unsupervised, and reinforcement learning are broader ML learning paradigms."
+    },
+    {
+      "id": 21,
+      "type": "multiple-choice",
+      "question": "An online retailer wants to group customers into different categories based on their purchasing behavior. Which machine learning technique is most appropriate for this task?",
+      "options": [
+        "Anomaly Detection",
+        "Clustering",
+        "Regression",
+        "Classification"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Clustering is an unsupervised machine learning technique that groups similar data points—such as customers with comparable purchasing behaviors—into distinct segments without predefined labels. Anomaly detection flags rare outliers, regression predicts continuous numerical values, and classification assigns items to predefined labeled classes."
+    },
+    {
+      "id": 22,
+      "type": "multiple-choice",
+      "question": "A company has launched an AI-powered chatbot. Which metric provides the MOST direct insight into how well the chatbot is meeting user needs?",
+      "options": [
+        "Return on Investment (ROI)",
+        "Development Costs",
+        "Cost per User",
+        "Customer Feedback"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Customer Feedback (such as user satisfaction ratings and post-chat surveys) provides the most direct insight into whether the chatbot accurately understood and satisfied user needs. ROI, development costs, and cost per user measure financial and operational efficiency rather than user satisfaction."
+    },
+    {
+      "id": 23,
+      "type": "multiple-choice",
+      "question": "A regression model is being used to predict housing prices. Which metric is MOST appropriate for evaluating the correctness of the model's predictions?",
+      "options": [
+        "MSE",
+        "F1 Score",
+        "AUC",
+        "Recall"
+      ],
+      "correctAnswer": 0,
+      "explanation": "MSE (Mean Squared Error) is a standard regression metric that measures the average squared difference between predicted continuous values (such as housing prices) and actual values. F1 Score, AUC, and Recall are evaluation metrics for classification tasks."
+    }
+  ]
+}
