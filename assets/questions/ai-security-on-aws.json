@@ -1,0 +1,219 @@
+{
+  "category": "Ai security on aws",
+  "questions": [
+    {
+      "id": 1,
+      "type": "multiple-choice",
+      "question": "You are developing AI systems on AWS and need a standardized way to capture key information throughout the ML lifecycle, from training to deployment, while also implementing responsible AI practices. This includes documenting intended use, potential biases, and evaluation metrics. Which AWS service should you use?",
+      "options": [
+        "Amazon SageMaker Model Cards",
+        "AWS Config",
+        "Amazon Macie",
+        "Amazon ElastiCache"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Amazon SageMaker Model Cards provides a centralized, standardized way to document essential machine learning model details across the lifecycle—including intended use, risk ratings, training details, evaluation metrics, and potential biases—supporting responsible AI governance."
+    },
+    {
+      "id": 2,
+      "type": "multiple-choice",
+      "question": "You need to grant your data science team access to train machine learning models in SageMaker, but you want to make sure they do not work with any other AWS resources. Which AWS service should you use?",
+      "options": [
+        "AWS PrivateLink",
+        "AWS Organizations",
+        "Amazon Macie",
+        "AWS IAM"
+      ],
+      "correctAnswer": 3,
+      "explanation": "AWS Identity and Access Management (IAM) enables you to enforce the principle of least privilege by attaching a policy to your data science team's group or role that permits only Amazon SageMaker actions and denies access to all other AWS services."
+    },
+    {
+      "id": 3,
+      "type": "multiple-choice",
+      "question": "A web application is experiencing unusual spikes in traffic from unknown IP addresses, while users report intermittent access issues. Which of the following is the MOST relevant initial step to handle the issue?",
+      "options": [
+        "Implement rate-limiting measures to control traffic spikes.",
+        "Check the application server for unauthorized configuration changes.",
+        "Review intrusion detection system (IDS) logs.",
+        "Update the operating system to the latest security"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Reviewing intrusion detection system (IDS) logs is the most relevant initial step because it reveals source IP addresses, traffic types, and detected attack signatures to quickly determine whether the traffic spike is malicious before applying mitigations like rate limiting."
+    },
+    {
+      "id": 4,
+      "type": "multiple-select",
+      "question": "You are building a machine learning model for healthcare data and must comply with privacy regulations while protecting sensitive information. Which methods should you use to protect this data? (Select THREE.)",
+      "options": [
+        "Data sharding",
+        "Federated learning",
+        "Data masking",
+        "Overfitting data",
+        "Key management",
+        "Gradient descent optimization"
+      ],
+      "correctAnswer": [
+        1,
+        2,
+        4
+      ],
+      "explanation": "Federated learning trains models on decentralized data without sharing raw sensitive records, data masking obfuscates or anonymizes PII/PHI, and key management secures cryptographic keys used to encrypt sensitive data at rest and in transit."
+    },
+    {
+      "id": 5,
+      "type": "multiple-choice",
+      "question": "A healthcare provider implementing AI for diagnostics requires a standard to ensure the confidentiality and integrity of patient data used in the AI systems. Which of the following focuses on information security management systems (ISMS), providing a framework for managing information security risks related to AI systems?",
+      "options": [
+        "HIPAA",
+        "ISO/IEC 27001",
+        "SOC 2",
+        "PCI DSS"
+      ],
+      "correctAnswer": 1,
+      "explanation": "ISO/IEC 27001 is the international standard specifically dedicated to establishing, implementing, maintaining, and continually improving an Information Security Management System (ISMS) to manage information security risks and ensure confidentiality, integrity, and availability."
+    },
+    {
+      "id": 6,
+      "type": "multiple-select",
+      "question": "You have been tasked with ensuring high data quality for an analytics pipeline to improve business decision making. Which of the following actions should you implement for assessing data quality? (Select TWO.)",
+      "options": [
+        "Data augmentation",
+        "Encryption",
+        "Standardization",
+        "Feature engineering",
+        "Data profiling"
+      ],
+      "correctAnswer": [
+        2,
+        4
+      ],
+      "explanation": "Standardization enforces consistent data formats, units, and conventions across datasets, while data profiling inspects distributions, missing values, duplicates, and anomalies to directly assess data quality."
+    },
+    {
+      "id": 7,
+      "type": "multiple-select",
+      "question": "You are responsible for the security of an AI system. Which of the following are best practices for identifying, assessing, and mitigating security vulnerabilities? (Select THREE.)",
+      "options": [
+        "Encrypt data at rest and in transit.",
+        "Track data lineage.",
+        "Implement server hardening.",
+        "Apply security patches and updates promptly.",
+        "Implement data access control.",
+        "Perform data quality checks."
+      ],
+      "correctAnswer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Applying security patches promptly closes known software vulnerabilities, server hardening reduces the overall attack surface by disabling unnecessary services and enforcing secure configurations, and encrypting data at rest and in transit reduces the impact of a compromise by keeping data protected."
+    },
+    {
+      "id": 8,
+      "type": "multiple-choice",
+      "question": "A multinational company collects customer data in both the European Union (EU) and the United States (US). They need to ensure that they comply with regulations such as GDPR. Which data governance strategy is MOST directly related to addressing this compliance requirement?",
+      "options": [
+        "Data retention",
+        "Data monitoring",
+        "Data logging",
+        "Data Residency"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Data residency defines the physical or geographic location where data is stored and processed, directly addressing regional legal requirements like GDPR restrictions on where EU residents' personal data resides and how it is transferred."
+    },
+    {
+      "id": 9,
+      "type": "multiple-select",
+      "question": "You are leading a team that is developing a generative AI model for creating marketing content. Your company is committed to safety and adherence to industry regulations while building and deploying this model on AWS. Which of the following are reasons to use the AWS Generative AI Security Scoping Matrix? (Select THREE.)",
+      "options": [
+        "To implement appropriate access controls",
+        "To assess the financial impact of using AWS services",
+        "To ensure compliance",
+        "To compute AI model performance across datasets",
+        "To identify and address risks",
+        "To provide detailed instructions on how to train AI models"
+      ],
+      "correctAnswer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "The AWS Generative AI Security Scoping Matrix categorizes generative AI workloads across five architectural scopes to help organizations identify and address security risks, implement appropriate access controls, and ensure regulatory compliance."
+    },
+    {
+      "id": 10,
+      "type": "multiple-select",
+      "question": "Your organization is setting up a secure data engineering workflow and must ensure that only authorized users can access sensitive data. Which of the following are data access control best practices that you should implement? (Select TWO.)",
+      "options": [
+        "RBAC",
+        "Segmentation",
+        "Data lineage tracking",
+        "DAC",
+        "Flat permissions"
+      ],
+      "correctAnswer": [
+        0,
+        1
+      ],
+      "explanation": "Role-based access control (RBAC) simplifies least-privilege permission management by grouping permissions into roles rather than individual users, while network segmentation isolates subnetworks to restrict lateral movement and contain access to sensitive data."
+    },
+    {
+      "id": 11,
+      "type": "multiple-choice",
+      "question": "You need to precisely identify the artifacts (code, configurations, parameters) used to train a specific machine learning model in AWS. This information is crucial for reproducing the model by recreating the exact training workflow, assuming access to the original dataset. Which AWS service should you use?",
+      "options": [
+        "Amazon SageMaker AI Lineage Tracking",
+        "AWS CloudTrail",
+        "Amazon SageMaker Model Registry",
+        "Amazon SageMaker Debugger"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Amazon SageMaker AI Lineage Tracking records the end-to-end relationships and artifacts of an ML workflow—including code, configurations, datasets, and hyperparameters—enabling auditability and exact model reproducibility."
+    },
+    {
+      "id": 12,
+      "type": "multiple-choice",
+      "question": "Your security team needs a detailed history of all API calls made to your AWS account, including who made the calls, what actions were performed, and when they occurred. This information is needed for security analysis, compliance auditing, and operational troubleshooting. Which AWS service should you use?",
+      "options": [
+        "AWS Config",
+        "AWS Audit Manager",
+        "AWS Artifact",
+        "AWS CloudTrail"
+      ],
+      "correctAnswer": 3,
+      "explanation": "AWS CloudTrail records a complete audit history of AWS API calls and account activity—including caller identity, action taken, resources affected, and timestamps—for security analysis, compliance auditing, and troubleshooting."
+    },
+    {
+      "id": 13,
+      "type": "multiple-choice",
+      "question": "You need to proactively identify software vulnerabilities within your EC2 instances and container images as well as detect unintended network exposure. This is essential for maintaining a secure environment and meeting various security compliance requirements. Which AWS service should you use?",
+      "options": [
+        "Amazon Inspector",
+        "AWS Audit Manager",
+        "AWS Trusted Advisor",
+        "AWS CloudTrail"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Amazon Inspector is an automated vulnerability management service that continuously scans Amazon EC2 instances, Amazon ECR container images, and AWS Lambda functions for known software vulnerabilities (CVEs) and unintended network exposure."
+    },
+    {
+      "id": 14,
+      "type": "multiple-select",
+      "question": "Your organization is reviewing its data governance protocols to ensure that they remain effective and aligned with best practices. Which of the following strategies should be included in the review process? (Select THREE.)",
+      "options": [
+        "Implementing new encryption technologies",
+        "Running red and blue team exercises",
+        "Feedback collection from stakeholders",
+        "Auditing by an independent team",
+        "Automating data backups",
+        "Conducting a gap analysis for current practices"
+      ],
+      "correctAnswer": [
+        2,
+        3,
+        5
+      ],
+      "explanation": "Effective data governance protocol reviews include collecting feedback from stakeholders, conducting independent audits for objective verification, and performing a gap analysis to compare current practices against regulatory and industry standards."
+    }
+  ]
+}
